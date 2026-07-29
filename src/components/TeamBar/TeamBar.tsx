@@ -1,6 +1,6 @@
 import React from 'react';
 import { Group, Paper, Text, Stack } from '@mantine/core';
-import { useGameState } from '../../state/GameState';
+import { useGameState } from '../../hooks/useGameState';
 import { TEAM_BAR_TEXT } from './teamBar.constants';
 import { ResponsiveText } from './ResponsiveText/ResponsiveText';
 import './TeamBar.css';

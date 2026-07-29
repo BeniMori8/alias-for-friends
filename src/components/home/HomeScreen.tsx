@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Stack, Title, Text, Center } from '@mantine/core';
 import { hasValidSessionGame } from '../../utils/sessionGame';
@@ -6,12 +6,7 @@ import './HomeScreen.css';
 
 export const HomeScreen: React.FC = () => {
     const navigate = useNavigate();
-    const [hasSession, setHasSession] = useState(false);
-
-    // Check for resumable session on mount
-    useEffect(() => {
-        setHasSession(hasValidSessionGame());
-    }, []);
+    const [hasSession] = useState(() => hasValidSessionGame());
 
     const handleStartGame = () => {
         navigate('/settings');

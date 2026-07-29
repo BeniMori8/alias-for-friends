@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BeniasBoard } from '../BeniasBoard';
 import { CardRound } from '../../cards/CardRound';
 import { StealRoundView } from '../../cards/StealRoundView/StealRoundView';
 import { TeamBar } from '../../TeamBar/TeamBar';
 import { BENIAS_CARDS } from '../../../consts/BeniasCards';
-import { useGameState } from '../../../state/GameState';
+import { useGameState } from '../../../hooks/useGameState';
 import { isStealCell } from '../types';
 import './GameBoardScreen.css';
 import { VictoryModal } from '../../VictoryModal/VictoryModal';
@@ -33,12 +33,12 @@ export const GameBoardScreen: React.FC = () => {
     useEffect(() => {
         if (!isInitialized || teams.length === 0) return;
         saveToSession();
-    }, [teams, currentTeamIndex, boardSize, roundDurationSeconds, isInitialized]);
+    }, [teams, currentTeamIndex, boardSize, roundDurationSeconds, isInitialized, saveToSession]);
 
-    const showVictoryModalHandler = (team: { name: string; color: string }) => {
+    const showVictoryModalHandler = useCallback((team: { name: string; color: string }) => {
         setVictoryTeam(team);
         saveToSession();
-    };
+    }, [setVictoryTeam, saveToSession]);
 
     const handlerDeps = useMemo(() => ({
         teams,
@@ -47,7 +47,7 @@ export const GameBoardScreen: React.FC = () => {
         animateTeamMovement,
         showVictoryModalHandler,
         nextTeam,
-    }), [teams, animateTeamMovement, nextTeam]);
+    }), [teams, animateTeamMovement, showVictoryModalHandler, nextTeam]);
 
     const handleRoundEnd = useMemo(() => createHandleRoundEnd(handlerDeps), [handlerDeps]);
     const handleStealRoundEnd = useMemo(() => createHandleStealRoundEnd(handlerDeps), [handlerDeps]);
@@ -95,7 +95,7 @@ export const GameBoardScreen: React.FC = () => {
                     activeTeamId={activeTeamId}
                     onRoundEnd={handleRoundEnd}
                     onClose={() => setShowCardRound(false)}
-                    teamPosition={teams[currentTeamIndex]?.position || 0}
+                    teamPosition={teams[currentTeamIndex]?.position ?? 0}
                 />
             )}
 
@@ -103,7 +103,7 @@ export const GameBoardScreen: React.FC = () => {
                 <StealRoundView
                     cards={BENIAS_CARDS}
                     teams={teamInfoForCardRound}
-                    teamPosition={teams[currentTeamIndex]?.position || 0}
+                    teamPosition={teams[currentTeamIndex]?.position ?? 0}
                     onRoundEnd={handleStealRoundEnd}
                     onClose={() => setShowStealRound(false)}
                 />

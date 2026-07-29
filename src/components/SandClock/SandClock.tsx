@@ -1,5 +1,5 @@
 // External libraries
-import React, { useEffect, useState } from 'react';
+import React, { useId, useMemo } from 'react';
 
 // Constants
 import { SAND_CLOCK_PATHS } from '../../assets/SandClockAssets';
@@ -25,21 +25,26 @@ export const SandClock: React.FC<SandClockProps> = ({
     height = SAND_CLOCK_DIMENSIONS.DEFAULT_HEIGHT,
     className = '',
 }) => {
-
-    const [sandColor, setSandColor] = useState(SAND_COLORS.DEFAULT);
+    // Unique IDs per instance to prevent SVG clipPath collisions
+    const instanceId = useId();
+    const glassClipId = `glassClip-${instanceId}`;
+    const topSandClipId = `topSandClip-${instanceId}`;
+    const bottomSandClipId = `bottomSandClip-${instanceId}`;
 
     // Calculate percentages
     const topSandHeight = (remainingSeconds / totalSeconds) * SAND_CLOCK_DIMENSIONS.PERCENTAGE_MAX;
     const bottomSandHeight = SAND_CLOCK_DIMENSIONS.PERCENTAGE_MAX - topSandHeight;
 
-    // Determine color based on remaining time
-    useEffect(() => {
+    // Derive color from props — no state needed
+    const sandColor = useMemo(() => {
         const percentage = (remainingSeconds / totalSeconds) * SAND_CLOCK_DIMENSIONS.PERCENTAGE_MAX;
         if (remainingSeconds <= SAND_CLOCK_THRESHOLDS.TIME_UP_SECONDS) {
-            setSandColor(SAND_COLORS.TIME_UP);
-        } else if (percentage <= SAND_CLOCK_THRESHOLDS.WARNING_PERCENTAGE) {
-            setSandColor(SAND_COLORS.WARNING);
+            return SAND_COLORS.TIME_UP;
         }
+        if (percentage <= SAND_CLOCK_THRESHOLDS.WARNING_PERCENTAGE) {
+            return SAND_COLORS.WARNING;
+        }
+        return SAND_COLORS.DEFAULT;
     }, [remainingSeconds, totalSeconds]);
 
     return (
@@ -54,17 +59,17 @@ export const SandClock: React.FC<SandClockProps> = ({
             >
                 {/* Glass Container Definition */}
                 <defs>
-                    <clipPath id="glassClip">
+                    <clipPath id={glassClipId}>
                         <path d={SAND_CLOCK_PATHS.GLASS_CLIP_PATH} />
                     </clipPath>
 
                     {/* Top Sand Clip - Drains from top down */}
-                    <clipPath id="topSandClip">
+                    <clipPath id={topSandClipId}>
                         <rect x="0" y={80 - (70 * (topSandHeight / 100))} width="100" height={70 * (topSandHeight / 100)} />
                     </clipPath>
 
                     {/* Bottom Sand Clip - Fills from bottom up */}
-                    <clipPath id="bottomSandClip">
+                    <clipPath id={bottomSandClipId}>
                         <rect x="0" y={155 - (70 * (bottomSandHeight / 100))} width="100" height={70 * (bottomSandHeight / 100)} />
                     </clipPath>
                 </defs>
@@ -79,14 +84,14 @@ export const SandClock: React.FC<SandClockProps> = ({
                 />
 
                 {/* Top Sand */}
-                <g clipPath="url(#glassClip)">
+                <g clipPath={`url(#${glassClipId})`}>
                     <rect
                         x="0"
                         y={80 - (70 * (topSandHeight / 100))}
                         width="100"
                         height="80"
                         fill={sandColor}
-                        clipPath="url(#topSandClip)"
+                        clipPath={`url(#${topSandClipId})`}
                         className="sand-top"
                     />
                 </g>
@@ -106,14 +111,14 @@ export const SandClock: React.FC<SandClockProps> = ({
                 )}
 
                 {/* Bottom Sand */}
-                <g clipPath="url(#glassClip)">
+                <g clipPath={`url(#${glassClipId})`}>
                     <rect
                         x="0"
                         y="80"
                         width="100"
                         height="80"
                         fill={sandColor}
-                        clipPath="url(#bottomSandClip)"
+                        clipPath={`url(#${bottomSandClipId})`}
                         className="sand-bottom"
                     />
                 </g>

@@ -1,4 +1,4 @@
-import { useGameState } from '../../../state/GameState';
+import { useGameState } from '../../../hooks/useGameState';
 
 const MOVEMENT_DELAY = 500;
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useGameState } from '../../../state/GameState';
+import { useGameState } from '../../../hooks/useGameState';
 import { loadSessionGame, clearSessionGame } from '../../../utils/sessionGame';
 import { DEFAULT_BOARD_SIZE, DEFAULT_ROUND_DURATION, DEFAULT_STEAL_ROUNDS_ENABLED } from '../../settings/settings.constants';
 import type { TeamSettings } from '../../settings/settings.types';
@@ -20,21 +20,66 @@ interface UseGameInitializationResult {
     setVictoryTeam: (team: { name: string; color: string } | null) => void;
 }
 
-export const useGameInitialization = (): UseGameInitializationResult => {
-    const [isInitialized, setIsInitialized] = useState(false);
-    const [stealRoundsEnabled, setStealRoundsEnabled] = useState(DEFAULT_STEAL_ROUNDS_ENABLED);
-    const [victoryTeam, setVictoryTeam] = useState<{ name: string; color: string } | null>(null);
+/**
+ * Computes the initial victory team from persisted state if a winner exists.
+ * Called synchronously during initialization — no effect needed.
+ */
+const getInitialVictoryTeam = (
+    state: NavigationState | undefined
+): { name: string; color: string } | null => {
+    // When resuming session, check for winner
+    if (state?.resumeSession) {
+        const persisted = loadSessionGame();
+        if (persisted?.winnerTeamId) {
+            const winner = persisted.teams.find(t => t.id === persisted.winnerTeamId);
+            if (winner) return { name: winner.name, color: winner.color };
+        }
+        return null;
+    }
 
+    // New game from settings — no winner
+    if (state?.teams && state.teams.length > 0) {
+        return null;
+    }
+
+    // Fallback: try session
+    const persisted = loadSessionGame();
+    if (persisted?.winnerTeamId) {
+        const winner = persisted.teams.find(t => t.id === persisted.winnerTeamId);
+        if (winner) return { name: winner.name, color: winner.color };
+    }
+
+    return null;
+};
+
+const getInitialStealRoundsEnabled = (state: NavigationState | undefined): boolean => {
+    if (state?.stealRoundsEnabled !== undefined) {
+        return state.stealRoundsEnabled;
+    }
+    return DEFAULT_STEAL_ROUNDS_ENABLED;
+};
+
+export const useGameInitialization = (): UseGameInitializationResult => {
     const location = useLocation();
+    const state = location.state as NavigationState | undefined;
+
+    const [stealRoundsEnabled] = useState<boolean>(
+        () => getInitialStealRoundsEnabled(state)
+    );
+    const [victoryTeam, setVictoryTeam] = useState<{ name: string; color: string } | null>(
+        () => getInitialVictoryTeam(state)
+    );
+
     const hasInitialized = useRef(false);
     const {
+        teams,
         setTeams,
         setBoardSize,
         setRoundDurationSeconds,
         hydrateFromPersistedGame,
     } = useGameState();
 
-    const state = location.state as NavigationState | undefined;
+    const isInitialized = teams.length > 0;
 
     useEffect(() => {
         if (hasInitialized.current) return;
@@ -45,13 +90,6 @@ export const useGameInitialization = (): UseGameInitializationResult => {
             const persisted = loadSessionGame();
             if (persisted) {
                 hydrateFromPersistedGame(persisted);
-                if (persisted.winnerTeamId) {
-                    const winner = persisted.teams.find(t => t.id === persisted.winnerTeamId);
-                    if (winner) {
-                        setVictoryTeam({ name: winner.name, color: winner.color });
-                    }
-                }
-                setIsInitialized(true);
                 return;
             }
         }
@@ -68,8 +106,6 @@ export const useGameInitialization = (): UseGameInitializationResult => {
             setTeams(newTeams);
             setBoardSize(state.boardSize ?? DEFAULT_BOARD_SIZE);
             setRoundDurationSeconds(state.roundDurationSeconds ?? DEFAULT_ROUND_DURATION);
-            setStealRoundsEnabled(state.stealRoundsEnabled ?? DEFAULT_STEAL_ROUNDS_ENABLED);
-            setIsInitialized(true);
             return;
         }
 
@@ -77,13 +113,6 @@ export const useGameInitialization = (): UseGameInitializationResult => {
         const persisted = loadSessionGame();
         if (persisted) {
             hydrateFromPersistedGame(persisted);
-            if (persisted.winnerTeamId) {
-                const winner = persisted.teams.find(t => t.id === persisted.winnerTeamId);
-                if (winner) {
-                    setVictoryTeam({ name: winner.name, color: winner.color });
-                }
-            }
-            setIsInitialized(true);
             return;
         }
 
@@ -100,8 +129,7 @@ export const useGameInitialization = (): UseGameInitializationResult => {
         })));
         setBoardSize(DEFAULT_BOARD_SIZE);
         setRoundDurationSeconds(DEFAULT_ROUND_DURATION);
-        setIsInitialized(true);
-    }, []);
+    }, [state, setTeams, setBoardSize, setRoundDurationSeconds, hydrateFromPersistedGame]);
 
     return {
         isInitialized,
@@ -110,3 +138,4 @@ export const useGameInitialization = (): UseGameInitializationResult => {
         setVictoryTeam,
     };
 };
+

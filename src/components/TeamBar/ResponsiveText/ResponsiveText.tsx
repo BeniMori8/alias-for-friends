@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
 
 interface ResponsiveTextProps {
     text: string;
@@ -10,7 +10,8 @@ interface ResponsiveTextProps {
 }
 
 /**
- * Text component that shrinks font size to fit within maxWidth
+ * Text component that shrinks font size imperatively to fit within maxWidth.
+ * Uses useLayoutEffect to adjust the font size directly on the DOM element before paint.
  */
 export const ResponsiveText: React.FC<ResponsiveTextProps> = ({
     text,
@@ -21,9 +22,8 @@ export const ResponsiveText: React.FC<ResponsiveTextProps> = ({
     style
 }) => {
     const textRef = useRef<HTMLSpanElement>(null);
-    const [fontSize, setFontSize] = useState(maxFontSize);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const element = textRef.current;
         if (!element) return;
 
@@ -36,8 +36,6 @@ export const ResponsiveText: React.FC<ResponsiveTextProps> = ({
             currentSize -= 1;
             element.style.fontSize = `${currentSize}px`;
         }
-
-        setFontSize(currentSize);
     }, [text, maxWidth, minFontSize, maxFontSize]);
 
     return (
@@ -45,8 +43,8 @@ export const ResponsiveText: React.FC<ResponsiveTextProps> = ({
             ref={textRef}
             className={className}
             style={{
+                fontSize: `${maxFontSize}px`,
                 ...style,
-                fontSize: `${fontSize}px`,
                 display: 'inline-block',
                 maxWidth: `${maxWidth}px`,
                 overflow: 'hidden',
@@ -58,3 +56,4 @@ export const ResponsiveText: React.FC<ResponsiveTextProps> = ({
         </span>
     );
 };
+

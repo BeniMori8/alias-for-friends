@@ -38,16 +38,21 @@ export const useVictoryConfetti = ({ isActive, teamColor }: UseVictoryConfettiPr
 
         const colors = [teamColor, CONFETTI_COLORS.WHITE];
         const endTime = Date.now() + CONFETTI_CONFIG.DURATION_MS;
+        let animationFrameId: number;
 
         const animate = () => {
             fireConfetti(60, 0, colors);   // Left side
             fireConfetti(120, 1, colors);  // Right side
 
             if (Date.now() < endTime) {
-                requestAnimationFrame(animate);
+                animationFrameId = requestAnimationFrame(animate);
             }
         };
 
         animate();
+
+        return () => {
+            cancelAnimationFrame(animationFrameId);
+        };
     }, [isActive, teamColor, fireConfetti]);
 };

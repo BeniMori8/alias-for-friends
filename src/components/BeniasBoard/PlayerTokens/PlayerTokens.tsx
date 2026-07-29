@@ -30,7 +30,7 @@ export const PlayerTokens: React.FC<PlayerTokensProps> = ({
 
     // Group teams by position to handle collisions
     const teamsByPosition = activeTeams.reduce((acc, team) => {
-        const pos = team.position || 0;
+        const pos = team.position ?? 0;
         if (!acc[pos]) acc[pos] = [];
         acc[pos].push(team);
         return acc;

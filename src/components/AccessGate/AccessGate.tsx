@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
     Center,
     Paper,
@@ -16,15 +16,9 @@ export interface AccessGateProps {
 }
 
 export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
-    const [isAuthed, setIsAuthed] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isAuthed, setIsAuthed] = useState<boolean>(() => isAccessAuthValid());
     const [password, setPassword] = useState<string>('');
     const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        setIsAuthed(isAccessAuthValid());
-        setIsLoading(false);
-    }, []);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -37,10 +31,6 @@ export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
             setError('סיסמה שגויה, נסה שוב');
         }
     };
-
-    if (isLoading) {
-        return null;
-    }
 
     if (isAuthed) {
         return <>{children}</>;
