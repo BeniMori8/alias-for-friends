@@ -42,3 +42,16 @@ export interface Snapshot extends Settings {
 }
 
 export const ROOM_PATH = '/api/rooms';
+
+const FIREBASE_ORIGINS = [
+    'https://benias-82492.web.app',
+    'https://benias-82492.firebaseapp.com',
+];
+
+export function isFirebaseOrigin(origin?: string): origin is string {
+    return typeof origin === 'string' && FIREBASE_ORIGINS.includes(origin);
+}
+
+export function roomEndpoint(origin?: string) {
+    return isFirebaseOrigin(origin) ? 'https://benias.onrender.com' + ROOM_PATH : ROOM_PATH;
+}

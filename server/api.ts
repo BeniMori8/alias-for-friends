@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-import { CODE_LENGTH, ROOM_PATH } from '../src/multiplayer/protocol.ts';
+import { CODE_LENGTH, isFirebaseOrigin, ROOM_PATH } from '../src/multiplayer/protocol.ts';
 import { Room } from './room.ts';
 import { check, object, RoomError, settings } from './validation.ts';
 
@@ -73,6 +73,18 @@ export function roomApi() {
     return async (request: IncomingMessage, response: ServerResponse, next: () => void) => {
         if (request.url !== ROOM_PATH) return next();
         response.setHeader('Cache-Control', 'no-store');
+        response.setHeader('Vary', 'Origin');
+        const origin = request.headers.origin;
+        if (isFirebaseOrigin(origin)) {
+            response.setHeader('Access-Control-Allow-Origin', origin);
+            if (request.method === 'OPTIONS') {
+                response.setHeader('Access-Control-Allow-Methods', 'GET, POST');
+                response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+                response.setHeader('Access-Control-Max-Age', '600');
+                response.statusCode = 204;
+                return response.end();
+            }
+        }
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
         try {
             if (request.method === 'GET') return response.end('{"multiplayer":true}');
