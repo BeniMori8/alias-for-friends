@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Container, Stack, Title, Text, Center, SimpleGrid } from '@mantine/core';
+import { Container, Stack, Title, Center, SimpleGrid } from '@mantine/core';
 import { GeneralSettings } from './GeneralSettings/GeneralSettings';
 import { TeamConfiguration } from './TeamConfiguration/TeamConfiguration';
 import type { TeamSettings, GameSettings } from './settings.types';
@@ -18,6 +18,7 @@ import {
     DEFAULT_STEAL_ROUNDS_ENABLED,
 } from './settings.constants';
 import { clearSessionGame } from '../../utils/sessionGame';
+import cards from '../../assets/benias-cards.webp';
 import './SettingsScreen.css';
 
 export const SettingsScreen: React.FC = () => {
@@ -49,7 +50,7 @@ export const SettingsScreen: React.FC = () => {
                     updated.push({
                         id: i + 1,
                         name: `קבוצה ${i + 1}`,
-                        color: PRESET_COLORS[i % PRESET_COLORS.length],
+                        color: PRESET_COLORS.find(color => !updated.some(team => team.color === color)) ?? PRESET_COLORS[i],
                     });
                 }
             } else if (newCount < updated.length) {
@@ -123,18 +124,16 @@ export const SettingsScreen: React.FC = () => {
         <div className="settings-screen-container game-table">
             <Center>
                 <Container size="md" className="settings-content">
-                    <Stack gap="xl">
+                    <Stack gap="lg">
                         {/* Header */}
                         <div className="settings-header">
-                            <button className="settings-back" onClick={() => navigate('/')}>חזרה למסך הבית</button>
+                            <button className="settings-back" onClick={() => navigate('/')}>חזרה ←</button>
+                            <img src={cards} alt="" />
                             <Title order={1} className="settings-title">
                                 הגדרות משחק
                             </Title>
-                            <Text className="settings-subtitle">
-                                בוחרים קבוצות, קובעים זמן ומתחילים
-                            </Text>
                         </div>
-                        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
+                        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
                             {/* General Settings */}
                             <GeneralSettings
                                 roundDuration={roundDuration}
@@ -150,13 +149,14 @@ export const SettingsScreen: React.FC = () => {
                             {/* Team Configuration */}
                             <TeamConfiguration
                                 teams={teams}
+                                onTeamCountChange={handleTeamCountChange}
                                 onTeamNameChange={handleTeamNameChange}
                                 onTeamColorChange={handleTeamColorChange}
                             />
                         </SimpleGrid>
                         {/* Continue Button */}
                         <button onClick={handleContinue} className="settings-continue-button game-action">
-                            מתחילים לשחק
+                            מתחילים לשחק ◀
                         </button>
                     </Stack>
                 </Container>

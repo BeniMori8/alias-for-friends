@@ -1,70 +1,46 @@
-import React from 'react';
-import { Group, Paper, Text, Stack } from '@mantine/core';
-import { useGameState } from '../../state/GameState';
-import { TEAM_BAR_TEXT } from './teamBar.constants';
-import { ResponsiveText } from './ResponsiveText/ResponsiveText';
+import { useGameState } from '../../state/useGameState';
 import './TeamBar.css';
 
 interface TeamBarProps {
-    onStartRound?: () => void;
-    isRoundActive?: boolean;
-    isGameOver?: boolean;
+    onStartRound: () => void;
+    isRoundActive: boolean;
+    isGameOver: boolean;
+    isStealRound: boolean;
 }
 
-export const TeamBar: React.FC<TeamBarProps> = ({
-    onStartRound,
-    isRoundActive = false,
-    isGameOver = false
-}) => {
-    const { teams, currentTeamIndex, boardSize } = useGameState();
-
-    if (teams.length === 0) return null;
+export function TeamBar({ onStartRound, isRoundActive, isGameOver, isStealRound }: TeamBarProps) {
+    const { teams, currentTeamIndex, boardSize, roundDurationSeconds } = useGameState();
+    const current = teams[currentTeamIndex];
+    if (!current) return null;
 
     return (
-        <div className="team-bar-container">
-            <Group justify="center" gap="md" className="team-bar-group">
+        <section className="team-bar-container game-paper" aria-label="מצב המשחק">
+            <div className="team-bar-group">
                 {teams.map((team, index) => {
                     const isActive = index === currentTeamIndex;
-                    const cellsLeft = (boardSize - 1) - team.position;
-                    const canStartRound = isActive && onStartRound && cellsLeft > 0 && !isRoundActive && !isGameOver;
-
+                    const remaining = Math.max(0, boardSize - 1 - team.position);
                     return (
-                        <Paper
-                            key={team.id}
-                            component={canStartRound ? 'button' : 'div'}
-                            className={`team-bar-card ${isActive ? 'team-bar-card--active' : ''} ${canStartRound ? 'team-bar-card--clickable' : ''}`}
-                            shadow={isActive ? 'lg' : 'md'}
-                            withBorder
-                            style={{ '--team-color': team.color } as React.CSSProperties}
-                            onClick={canStartRound ? onStartRound : undefined}
-                        >
-                            <Stack gap={4} align="center">
-                                <Group gap="xs">
-                                    <div
-                                        className="team-bar-token-indicator"
-                                        style={{ backgroundColor: team.color }}
-                                    />
-                                    <ResponsiveText
-                                        text={team.name}
-                                        maxWidth={80}
-                                        minFontSize={10}
-                                        maxFontSize={16}
-                                        className={`team-bar-text-name ${isActive ? 'team-bar-text-name--active' : ''}`}
-                                    />
-                                </Group>
-                                {canStartRound && <span className="team-start">התחלת סיבוב</span>}
-                                <Text
-                                    size="sm"
-                                    fw={600}
-                                    className={`team-bar-text-status ${isActive ? 'team-bar-text-status--active' : ''}`}
-                                >
-                                    {TEAM_BAR_TEXT.STEPS_REMAINING(Math.max(0, cellsLeft))}
-                                </Text>
-                            </Stack>
-                        </Paper>
+                        <div key={team.id} className="team-bar-card" aria-current={isActive ? 'step' : undefined}>
+                            <strong>
+                                <span className="game-token" style={{ backgroundColor: team.color }} />
+                                <bdi>{team.name}</bdi>
+                            </strong>
+                            <span className="team-dist">
+                                {remaining === 0 ? 'בסיום' : remaining === 1 ? 'צעד לסיום' : `עוד ${remaining} צעדים`}
+                            </span>
+                            <progress aria-label={`ההתקדמות של ${team.name}`} value={team.position}
+                                max={boardSize - 1} style={{ '--team-color': team.color } as React.CSSProperties} />
+                        </div>
                     );
                 })}
-            </Group>
-        </div>
+            </div>
+            <button className="game-action team-start" type="button"
+                disabled={isRoundActive || isGameOver || current.position >= boardSize - 1}
+                onClick={onStartRound}>
+                <span aria-hidden="true">◀</span>
+                {isStealRound ? 'התחלת סיבוב גניבה' : 'התחלת סיבוב'}
+                {!isStealRound && <span className="turn-time">{roundDurationSeconds} שניות</span>}
+            </button>
+        </section>
     );
-};
+}

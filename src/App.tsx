@@ -15,18 +15,16 @@ export default function App() {
   return (
     <MantineProvider>
       <AccessGate>
-        <GameStateProvider>
-          <BrowserRouter>
-            <Suspense fallback={<p role="status">טוען…</p>}>
-              <Routes>
-                <Route path="/" element={<HomeScreen />} />
-                <Route path="/settings" element={<SettingsScreen />} />
-                <Route path="/board" element={<GameBoardScreen />} />
-                <Route path="/multiplayer" element={<Multiplayer />} />
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-        </GameStateProvider>
+        <BrowserRouter>
+          <Suspense fallback={<p role="status">טוען…</p>}>
+            <Routes>
+              <Route path="/" element={<HomeScreen />} />
+              <Route path="/settings" element={<SettingsScreen />} />
+              <Route path="/board" element={<GameStateProvider><GameBoardScreen /></GameStateProvider>} />
+              <Route path="/multiplayer" element={<Multiplayer />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
       </AccessGate>
     </MantineProvider>
   );

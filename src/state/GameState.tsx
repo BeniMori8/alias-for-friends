@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, type ReactNode } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { DEFAULT_BOARD_SIZE, DEFAULT_ROUND_DURATION } from '../components/settings/settings.constants';
 import {
     saveSessionGame,
@@ -8,34 +8,7 @@ import {
     type PersistedTeam
 } from '../utils/sessionGame';
 
-export interface Team {
-    id: string;
-    name: string;
-    color: string;
-    position: number;
-}
-
-interface GameState {
-    teams: Team[];
-    currentTeamIndex: number;
-    boardSize: number;
-    roundDurationSeconds: number;
-    winnerTeamId: string | null;
-    setTeams: (teams: Team[]) => void;
-    setBoardSize: (size: number) => void;
-    setRoundDurationSeconds: (duration: number) => void;
-    setWinnerTeamId: (teamId: string | null) => void;
-    nextTeam: () => void;
-    updateTeamPosition: (teamId: string, newPosition: number) => void;
-    setCurrentTeamIndex: (index: number) => void;
-    // Session persistence methods
-    hydrateFromPersistedGame: (persisted: PersistedGameState) => void;
-    getPersistedSnapshot: () => PersistedGameState;
-    saveToSession: () => void;
-    clearGame: () => void;
-}
-
-const GameStateContext = createContext<GameState | undefined>(undefined);
+import { GameStateContext, type Team } from './useGameState';
 
 export const GameStateProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [teams, setTeamsState] = useState<Team[]>([]);
@@ -120,9 +93,11 @@ export const GameStateProvider: React.FC<{ children: ReactNode }> = ({ children 
     /**
      * Save current state to session storage
      */
-    const saveToSession = () => {
+    const saveToSession = (stealRoundsEnabled: boolean) => {
         if (teams.length === 0) return;
-        saveSessionGame(getPersistedSnapshot());
+        const snapshot = getPersistedSnapshot();
+        snapshot.settings.stealRoundsEnabled = stealRoundsEnabled;
+        saveSessionGame(snapshot);
     };
 
     /**
@@ -137,7 +112,7 @@ export const GameStateProvider: React.FC<{ children: ReactNode }> = ({ children 
         clearSessionGame();
     };
 
-    const value: GameState = {
+    const value = {
         teams,
         currentTeamIndex,
         boardSize,
@@ -161,12 +136,4 @@ export const GameStateProvider: React.FC<{ children: ReactNode }> = ({ children 
             {children}
         </GameStateContext.Provider>
     );
-};
-
-export const useGameState = () => {
-    const context = useContext(GameStateContext);
-    if (context === undefined) {
-        throw new Error('useGameState must be used within a GameStateProvider');
-    }
-    return context;
 };

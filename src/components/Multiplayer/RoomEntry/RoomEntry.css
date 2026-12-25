@@ -1,0 +1,100 @@
+.multiplayer .room-entry {
+    width: min(100%, 30rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    background: var(--game-paper);
+}
+
+.room-entry__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.room-entry__title img {
+    width: clamp(6rem, 16dvh, 10rem);
+    height: auto;
+    margin-top: -0.5rem;
+}
+
+.room-entry__title h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.room-entry .mantine-SegmentedControl-root {
+    background: white;
+    border: 2px solid var(--game-ink);
+    box-shadow: inset 0 3px #291b3612;
+}
+
+.room-entry .mantine-SegmentedControl-label {
+    color: var(--game-ink);
+    font-weight: 600;
+    text-align: center;
+    padding-inline: 0.25rem;
+}
+
+.room-entry .mantine-SegmentedControl-label[data-active] {
+    color: white;
+    background: var(--game-ink);
+}
+
+.room-entry .mantine-SegmentedControl-indicator {
+    background: transparent;
+    box-shadow: none;
+}
+
+.room-entry .mantine-SegmentedControl-input:focus-visible + label {
+    outline: 3px solid #1263a8;
+    outline-offset: -3px;
+}
+
+.room-entry .mantine-InputWrapper-label,
+.room-entry .mantine-Switch-label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.room-entry .mantine-InputWrapper-description,
+.room-entry .mantine-Switch-description {
+    color: #645565;
+}
+
+.room-entry .mantine-NumberInput-input {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.room-entry .mantine-NumberInput-controls {
+    border-inline-start: 2px solid var(--game-ink);
+}
+
+.room-entry .mantine-Switch-body {
+    cursor: pointer;
+    align-items: center;
+}
+
+.room-entry__code input {
+    text-align: center;
+    letter-spacing: 0.2em;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+@media (max-height: 44em) {
+    .room-entry__title img {
+        width: 5rem;
+    }
+
+    .room-entry .mantine-Stack-root {
+        gap: 0.65rem;
+    }
+}
+
+.room-entry .mantine-NumberInput-description {
+    direction: ltr;
+    text-align: right;
+}

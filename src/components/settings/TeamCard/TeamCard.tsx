@@ -1,8 +1,6 @@
-import React from 'react';
-import { Card, Group, TextInput, Text, Select } from '@mantine/core';
+import { Select, TextInput } from '@mantine/core';
 import type { TeamSettings } from '../settings.types';
 import { PRESET_COLORS, COLOR_NAMES, MAX_TEAM_NAME_LENGTH } from '../settings.constants';
-import { FONTS } from '../../../constants';
 import './TeamCard.css';
 
 interface TeamCardProps {
@@ -13,115 +11,42 @@ interface TeamCardProps {
     onColorChange: (id: number, color: string) => void;
 }
 
-export const TeamCard: React.FC<TeamCardProps> = ({
-    team,
-    index,
-    allTeams,
-    onNameChange,
-    onColorChange,
-}) => {
-    // Filter out colors already used by other teams
-    const usedColors = allTeams
-        .filter(t => t.id !== team.id)
-        .map(t => t.color);
-
-    const availableColors = PRESET_COLORS.filter(color => !usedColors.includes(color));
-
-    const teamCardColorData = availableColors.map((color) => ({
-        value: color,
-        label: COLOR_NAMES[color] || color,
-    }));
-
-    const nameLength = team.name.length;
-    const isNameTooLong = nameLength > MAX_TEAM_NAME_LENGTH;
-    const charsRemaining = MAX_TEAM_NAME_LENGTH - nameLength;
+export function TeamCard({ team, index, allTeams, onNameChange, onColorChange }: TeamCardProps) {
+    const used = allTeams.filter(other => other.id !== team.id).map(other => other.color);
+    const colors = PRESET_COLORS.filter(color => !used.includes(color))
+        .map(color => ({ value: color, label: COLOR_NAMES[color] }));
+    const defaultName = `קבוצה ${index + 1}`;
 
     return (
-        <Card className="team-card">
-            <Group gap="md" align="baseline" wrap="nowrap">
-                {/* Color Picker */}
-                <div className="team-card-color-select-container">
-                    <Text size="xs" mb={4} className="color-label">
-                        צבע
-                    </Text>
-                    <Select
-                        value={team.color}
-                        onChange={(value) => value && onColorChange(team.id, value)}
-                        data={teamCardColorData}
-                        className='test'
-                        comboboxProps={{ position: 'bottom', middlewares: { flip: false, shift: false } }}
-                        maxDropdownHeight={200}
-                        renderOption={({ option }) => (
-                            <Group className='team-card-color-option' gap="sm">
-                                <div
-                                    className="team-card-color-token"
-                                    style={{
-                                        backgroundColor: option.value,
-                                    }}
-                                />
-                                <Text size="sm">{option.label}</Text>
-                            </Group>
-                        )}
-                        leftSection={
-                            <div
-                                className="team-card-color-token-small"
-                                style={{
-                                    backgroundColor: team.color,
-                                }}
-                            />
-                        }
-                        classNames={{
-                            input: 'team-card-color-select',
-                            dropdown: 'team-card-color-dropdown',
-                            option: 'team-card-color-option-item',
-                        }}
-                        size="md"
-                    />
-                </div>
-                <div className="team-name-wrapper" style={{ flex: 1 }}>
-                    <TextInput
-                        value={team.name}
-                        onChange={(e) => onNameChange(team.id, e.target.value)}
-                        onBlur={(e) => {
-                            // Validate: if name is empty or just whitespace, revert to default
-                            const trimmed = e.target.value.trim();
-                            if (!trimmed) {
-                                onNameChange(team.id, `קבוצה ${index + 1}`);
-                            }
-                        }}
-                        placeholder={`קבוצה ${index + 1}`}
-                        size="md"
-                        className="team-name-input"
-                        label="שם קבוצה"
-                        error={isNameTooLong}
-                        styles={{
-                            input: {
-                                borderColor: isNameTooLong ? '#fa5252' : team.color,
-                                borderWidth: '3px',
-                                fontWeight: 600,
-                                fontFamily: FONTS.PRIMARY,
-                            },
-                            label: {
-                                fontSize: '0.75rem',
-                                marginBottom: '4px',
-                                fontFamily: FONTS.PRIMARY,
-                                fontWeight: 600,
-                                color: '#6c757d',
-                            },
-                        }}
-                    />
-                    <Text
-                        size="xs"
-                        mt={4}
-                        className={`team-name-counter ${isNameTooLong ? 'team-name-counter--error' : ''}`}
-                    >
-                        {isNameTooLong
-                            ? `ארוך מדי! ${Math.abs(charsRemaining)} תווים יותר מדי`
-                            : `${charsRemaining} תווים נותרו`
-                        }
-                    </Text>
-                </div>
-            </Group>
-        </Card>
+        <div className="team-card">
+            <Select
+                aria-label={`צבע לקבוצה ${index + 1}`}
+                value={team.color}
+                allowDeselect={false}
+                onChange={color => color && onColorChange(team.id, color)}
+                data={colors}
+                className="team-color-field"
+                maxDropdownHeight={210}
+                renderOption={({ option }) => (
+                    <span className="color-choice">
+                        <span className="game-token" style={{ backgroundColor: option.value }} />
+                        {option.label}
+                    </span>
+                )}
+                leftSection={<span className="game-token" style={{ backgroundColor: team.color }} />}
+                classNames={{ dropdown: 'team-card-color-dropdown' }}
+            />
+            <TextInput
+                value={team.name}
+                onChange={event => onNameChange(team.id, event.currentTarget.value)}
+                onBlur={event => {
+                    if (!event.currentTarget.value.trim()) onNameChange(team.id, defaultName);
+                }}
+                maxLength={MAX_TEAM_NAME_LENGTH}
+                placeholder={defaultName}
+                aria-label={`שם קבוצה ${index + 1}`}
+                className="team-name-input"
+            />
+        </div>
     );
-};
+}

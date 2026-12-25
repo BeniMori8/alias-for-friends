@@ -1,18 +1,70 @@
-/* GeneralSettings Component Styles */
-
-/* Switch styling to match design system */
-.settings-switch {
-    margin-right: 0.25rem;
-    font-family: 'Fredoka', sans-serif;
+.rule-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding-block: 1rem;
+    font-size: 1.12rem;
+    line-height: 1.2;
 }
 
-.settings-switch .mantine-Switch-label {
-    font-family: 'Fredoka', sans-serif;
-    font-weight: 600;
-    color: #495057;
-    cursor: pointer;
+.rule-row + .rule-row {
+    border-top: 2px dashed #dfcfa9;
+}
+
+.rule-row small {
+    display: block;
+    color: #69546a;
+    font-size: .93rem;
+    margin-top: .3rem;
+    text-align: right;
+}
+
+.rule-counter {
+    display: grid;
+    grid-template-columns: 2.75rem 3.1rem 2.75rem;
+    align-items: center;
+    flex-shrink: 0;
+    background: white;
+    border: 2px solid var(--game-ink);
+    border-radius: .95rem;
+    box-shadow: 0 3px var(--game-ink);
+}
+
+.rule-counter button {
+    padding: 0;
+    height: 2.75rem;
+    background: var(--game-gold);
+    font: 600 1.6rem/1 var(--game-type);
+    color: var(--game-ink);
+    text-align: center;
+    border-radius: .8rem;
+}
+
+.rule-counter button:disabled {
+    background: #f0e8d6;
+    color: #736274;
+    cursor: default;
+}
+
+.rule-counter input {
+    padding: 0;
+    text-align: center;
+    border: 0;
+    font: 600 1.25rem var(--game-type);
+    color: var(--game-ink);
+}
+
+.rule-counter button:enabled:active {
+    transform: scale(.93);
 }
 
 .settings-switch .mantine-Switch-track {
     cursor: pointer;
+    border: 2px solid var(--game-ink);
+}
+
+@media (max-width: 360px) {
+    .rule-row { font-size: 1rem; }
+    .rule-counter { grid-template-columns: 2.5rem 2.4rem 2.5rem; }
 }

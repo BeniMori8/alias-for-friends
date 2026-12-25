@@ -1,8 +1,7 @@
-// External libraries
-import React, { useState } from 'react';
-import { Container, Stack, Text, Paper } from '@mantine/core';
+import { useState } from 'react';
 
-// Components
+import { RoundTable } from '../RoundTable/RoundTable';
+import { WordList } from '../WordList/WordList';
 import { TeamTokenPicker } from '../TeamTokenPicker/TeamTokenPicker';
 import { StealRoundSummary } from './StealRoundSummary/StealRoundSummary';
 
@@ -10,11 +9,9 @@ import { StealRoundSummary } from './StealRoundSummary/StealRoundSummary';
 import type { TeamInfo } from '../CardRound.types';
 
 // Constants
-import { UI_STRINGS } from '../CardRound.constants';
 import { STEAL_ROUND_CARD_COUNT } from '../../settings/settings.constants';
 
 // Styles
-import '../CardRound.css';
 import './StealRoundView.css';
 
 export interface StealCardResult {
@@ -101,47 +98,27 @@ export const StealRoundView: React.FC<StealRoundViewProps> = ({
     }
 
     return (
-        <div className="card-round-overlay">
-            <div className="card-round-container">
-                <Container size="md">
-                    <Stack gap="lg">
-                        <div className="card-round-header">
-                            <div className="steal-round-progress">
-                                <Text className="steal-round-progress-text">
-                                    🎯 קלף {currentCardStep + 1}/{STEAL_ROUND_CARD_COUNT} 🎯
-                                </Text>
-                            </div>
-                        </div>
-
-                        <Paper className={`card-round-main-card ${isAnimating ? 'animating' : ''}`}>
-                            <div className="card-watermark">
-                                <Text className="watermark-text">{UI_STRINGS.WATERMARK_TEXT}</Text>
-                            </div>
-
-                            <Stack gap="xs" className="words-list">
-                                {currentCard.map((word, index) => (
-                                    <div
-                                        key={index}
-                                        className={`word-row ${index === highlightedWordIndex ? 'word-row--highlighted' : ''}`}
-                                    >
-                                        <Text className="word-number">{index + 1}.</Text>
-                                        <Text className="word-text">{word}</Text>
-                                    </div>
-                                ))}
-                            </Stack>
-
-                            <div className="card-actions-container">
-                                <TeamTokenPicker
-                                    teams={teams}
-                                    selectedTeamId={selectedTeamId}
-                                    onSelectTeam={handleTeamSelect}
-                                    locked={false}
-                                />
-                            </div>
-                        </Paper>
-                    </Stack>
-                </Container>
-            </div>
-        </div>
+        <RoundTable
+            title="סיבוב גניבה"
+            header={
+                <>
+                    <h2>סיבוב גניבה</h2>
+                    <div className="steal-round-progress" aria-hidden="true">
+                        {cardIndices.map((_, index) => (
+                            <span key={index} data-complete={index <= currentCardStep} />
+                        ))}
+                    </div>
+                    <span role="status">קלף {currentCardStep + 1} מתוך {STEAL_ROUND_CARD_COUNT}</span>
+                </>
+            }
+            actions={
+                <TeamTokenPicker
+                    teams={teams} selectedTeamId={selectedTeamId} onSelectTeam={handleTeamSelect}
+                    locked={isAnimating}
+                />
+            }
+        >
+            <WordList words={currentCard} highlighted={highlightedWordIndex} />
+        </RoundTable>
     );
 };

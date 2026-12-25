@@ -1,9 +1,86 @@
 .round {
     max-width: 60rem;
+    padding-bottom: 0.4rem;
 }
 
 .round[data-card="true"] {
     max-width: 30rem;
+}
+
+.multiplayer .round__banner {
+    background: var(--game-paper);
+}
+
+.round__turn h1 {
+    font-size: clamp(1.2rem, 4vw, 1.65rem);
+    max-width: calc(100% - 2rem);
+}
+
+.round .mantine-ColorSwatch-root {
+    border: 2px solid var(--game-ink);
+    box-shadow: 0 2px var(--game-ink);
+    flex-shrink: 0;
+}
+
+.round__stats > p {
+    padding: 0.2rem;
+    border-radius: 0.85rem;
+    line-height: 1.25;
+}
+
+.round__stats > :nth-child(2) {
+    background: white;
+    border: 2px solid var(--game-ink);
+    box-shadow: var(--room-press);
+}
+
+.round__stats[data-urgent="true"] > :nth-child(2) {
+    border-color: var(--game-red);
+    background: #ffe3df;
+}
+
+.round .round__progress {
+    background: white;
+    outline: 2px solid var(--game-ink);
+    margin: 0.2rem;
+}
+
+.round__victory img {
+    height: auto;
+    width: clamp(6rem, 14vw, 10rem);
+    rotate: -6deg;
+    filter: drop-shadow(0 4px #291b3633);
+}
+
+.round__victory h1 {
+    color: var(--game-ink);
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    text-shadow: 0 3px var(--game-gold);
+}
+
+.multiplayer .round__banner[data-phase="won"] {
+    background: var(--game-paper) url('../../shared/GameMenu/party.svg') center / 20rem;
+    border-color: var(--game-ink);
+    box-shadow: var(--game-lift), 0 0 0 5px var(--game-gold);
+    margin-bottom: 0.4rem;
+}
+
+.round .round__score {
+    border-width: 2px;
+    box-shadow: var(--room-press);
+}
+
+.round__score[data-mine="true"] {
+    background: var(--game-paper);
+}
+
+.round__score[data-winner="true"] {
+    background: var(--game-gold);
+}
+
+.round .round__position {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
 }
 
 .round strong {
@@ -13,55 +90,34 @@
 }
 
 .round__board {
-    width: min(100%, max(30rem, 100dvh));
+    width: min(100%, max(30rem, 94dvh));
     aspect-ratio: 16 / 9;
-    margin-inline: auto;
-    container-type: inline-size;
+    margin: 0.25rem auto 0.5rem;
 }
 
-.round__board .benias-board-container {
-    padding: 0;
-}
-
-.round__board .benias-board-surface {
-    border-radius: 4cqw;
-    border-width: clamp(2px, 0.5cqw, 4px);
-    box-shadow: none;
-}
-
-.round__board .benias-board-logo-text {
-    font-size: 6cqw;
-}
-
-.round__board .benias-board-cell {
-    border-width: 0.3cqw;
-}
-
-.round__board .benias-board-cell-text {
-    font-size: 2cqw;
-}
-
-.round__board .benias-player-token {
-    width: 3cqw;
-    height: 3cqw;
-    border-width: 0.3cqw;
-}
-
-.round__board[data-steal="false"] .is-steal {
-    background-color: white;
-    border-color: var(--multiplayer-red);
-    box-shadow: 0 2px 5px #0003;
-}
-
-.round__board[data-steal="false"] .is-steal .benias-board-cell-text {
-    color: var(--multiplayer-red);
-}
-
-@media (min-width: 40em) and (max-height: 32em) {
+@media (min-width: 40em) and (max-height: 38em) {
     .multiplayer .round[data-card="true"] {
         display: grid;
         grid-template-columns: 2fr 3fr;
         align-items: center;
         max-width: 50rem;
+    }
+}
+
+@media (max-height: 50em) {
+    .multiplayer:has(.round[data-card="true"]) {
+        padding-block: 0.5rem 1rem;
+    }
+
+    .multiplayer__content:has(.round[data-card="true"]) {
+        padding-block: 0.65rem 0;
+    }
+
+    .round[data-card="true"] .round__banner {
+        padding: 0.5rem;
+    }
+
+    .round[data-card="true"] .mantine-Stack-root {
+        gap: 0.4rem;
     }
 }

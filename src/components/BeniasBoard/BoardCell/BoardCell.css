@@ -1,89 +1,42 @@
 .benias-board-cell {
     position: absolute;
-    width: 4.8%;
-    aspect-ratio: 1 / 1;
-    background-color: white;
+    aspect-ratio: 1;
     border-radius: 50%;
-    border: 2px solid #c92a2a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    z-index: 10;
-}
-
-.benias-board-cell.is-start {
-    border: 4px solid #ffd700;
-    box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.6);
-}
-
-.benias-board-cell.is-end {
-    border: 4px solid #40c057;
-    /* Green */
-    background-color: #e9fac8;
-    box-shadow: 0 0 15px 3px rgba(64, 192, 87, 0.5);
-}
-
-.benias-board-cell.is-steal {
-    background-color: #c92a2a;
-    border: 3px solid white;
-    box-shadow: 0 0 12px 2px rgba(201, 42, 42, 0.4);
-}
-
-.benias-board-cell.is-steal .benias-board-cell-text {
-    color: white;
+    border: .26cqw solid var(--game-ink);
+    background: var(--game-paper);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 .32cqw var(--game-ink), inset 0 -.33cqw #ffc16580;
 }
 
 .benias-board-cell-text {
-    color: #c92a2a;
-    /* red.7 */
-    font-weight: 900;
-    font-size: clamp(0.6rem, 1.8vw, 1.5rem);
-    font-family: 'Fredoka', sans-serif;
+    font: 700 2.35cqw/1 var(--game-type);
+    color: var(--game-ink);
     user-select: none;
 }
 
-/* Extra small devices (phones in portrait) */
-@media (max-width: 576px) {
-    .benias-board-cell {
-        width: 5.5%;
-        border-width: 1.5px;
-    }
+.benias-board-cell.is-start { background: var(--game-gold); }
 
-    .benias-board-cell.is-start,
-    .benias-board-cell.is-end {
-        border-width: 2.5px;
-    }
-
-    .benias-board-cell-text {
-        font-size: clamp(0.5rem, 2.2vw, 1rem);
-        font-weight: 700;
-    }
+.benias-board-cell.is-end {
+    background: var(--game-gold);
+    outline: .34cqw solid white;
+    outline-offset: .24cqw;
+    border-radius: 30%;
 }
 
-/* Small devices (phones in landscape, tablets) */
-@media (min-width: 577px) and (max-width: 768px) {
-    .benias-board-cell {
-        width: 5%;
-    }
-
-    .benias-board-cell-text {
-        font-size: clamp(0.6rem, 2vw, 1.2rem);
-    }
+.is-end .benias-board-cell-text {
+    background: repeating-conic-gradient(#291b36 0 25%, white 0 50%) center / 1.2cqw 1.2cqw;
+    width: 2.6cqw;
+    height: 2cqw;
+    border: .15cqw solid var(--game-ink);
+    color: transparent;
 }
 
-/* Large devices (desktops) */
-@media (min-width: 1200px) {
-    .benias-board-cell {
-        border-width: 3px;
-    }
+[data-steal="true"] .benias-board-cell.is-steal {
+    background: #7340b4;
+    border-color: white;
+}
 
-    .benias-board-cell.is-start,
-    .benias-board-cell.is-end {
-        border-width: 5px;
-    }
-
-    .benias-board-cell-text {
-        font-size: clamp(0.8rem, 1.6vw, 1.8rem);
-    }
+[data-steal="true"] .is-steal .benias-board-cell-text {
+    color: white;
 }

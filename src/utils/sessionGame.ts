@@ -17,6 +17,7 @@ export interface PersistedTeam {
 export interface PersistedGameSettings {
     roundDurationSeconds: number;
     boardSize: number;
+    stealRoundsEnabled?: boolean;
 }
 
 export interface PersistedGameState {
