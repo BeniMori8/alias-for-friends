@@ -83,3 +83,82 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+:root {
+  --game-red: #c92a2a;
+  --game-ink: #291b36;
+  --game-gold: #ffd700;
+  --game-paper: #fff9db;
+  --game-shadow: #7d1212;
+  --game-type: 'Fredoka', sans-serif;
+  --game-edge: 3px solid var(--game-ink);
+  --game-lift: 0 5px 0 var(--game-ink);
+  --game-tabletop:
+    repeating-conic-gradient(from 4deg at 50% 46%, #ffdd870b 0 10deg, transparent 10deg 20deg),
+    radial-gradient(ellipse at 50% 42%, #f55540, var(--game-red) 65%, #a01529);
+}
+
+.game-table {
+  background: var(--game-tabletop);
+  font-family: var(--game-type);
+  color: var(--game-ink);
+}
+
+.game-paper {
+  background: var(--game-paper);
+  border: var(--game-edge);
+  border-radius: 1.75rem;
+  box-shadow: var(--game-lift), 0 13px 0 #6e10233d;
+  color: var(--game-ink);
+}
+
+.game-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  width: 100%;
+  font: 700 1.3rem/1.2 var(--game-type);
+  text-align: center;
+  background: var(--game-gold);
+  color: var(--game-ink);
+  border: var(--game-edge);
+  border-radius: 1rem;
+  box-shadow: var(--game-lift), inset 0 4px #ffffff65;
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.game-action--secondary {
+  background: white;
+  font-size: 1.15rem;
+}
+
+.game-action:hover:enabled {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 7px var(--game-ink), inset 0 4px #ffffff65;
+}
+
+.game-action:active:enabled {
+  transform: translateY(4px);
+  box-shadow: 0 1px var(--game-ink);
+}
+
+.game-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#root :focus-visible {
+  outline: 3px solid #1263a8;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
