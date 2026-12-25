@@ -3,7 +3,7 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
+  color-scheme: light;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
 
@@ -98,7 +98,8 @@ button:focus-visible {
 }
 
 .game-table {
-  background: var(--game-tabletop);
+  background: url('./components/shared/GameMenu/party.svg') center / 30rem repeat, var(--game-tabletop);
+  background-blend-mode: soft-light;
   font-family: var(--game-type);
   color: var(--game-ink);
 }
@@ -158,7 +159,18 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   #root *, #root *::before, #root *::after {
+    scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
+}
+
+.game-token {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--game-ink);
+  box-shadow: inset 0 3px #ffffff80, inset 0 -4px #291b3633, 0 2px var(--game-ink);
 }

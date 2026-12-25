@@ -1,4 +1,4 @@
-import { Alert, Button, Group, Stack, Text } from '@mantine/core';
+import { Button, Group, Loader, Stack, Text } from '@mantine/core';
 import { Link } from 'react-router-dom';
 
 import { useRoom } from '../../multiplayer/useRoom';
@@ -15,33 +15,32 @@ export function Multiplayer() {
         <main className="multiplayer game-table" dir="rtl" lang="he">
             <Group component="header" justify="space-between" className="multiplayer__header">
                 <Group gap="sm">
-                    <span className="multiplayer__brand">Benias</span>
-                    {room && <Text fw={600}>חדר <bdi dir="ltr">{room.code}</bdi></Text>}
+                    <span className="multiplayer__brand" dir="ltr">Benias</span>
+                    {room && <Text className="multiplayer__code">חדר <bdi dir="ltr">{room.code}</bdi></Text>}
                 </Group>
                 {room ? (
-                    <Button variant="white" color="red.9" radius="xl" disabled={busy}
+                    <Button variant="white" className="multiplayer__exit" disabled={busy}
                         onClick={() => send({ type: 'leave' })}>
                         יציאה מהחדר
                     </Button>
                 ) : (
-                    <Button component={Link} to="/" variant="white" color="red.9" radius="xl">
+                    <Link to="/" className="multiplayer__exit">
                         חזרה למסך הבית
-                    </Button>
+                    </Link>
                 )}
             </Group>
 
             <Stack className="multiplayer__content" gap="md" aria-busy={busy}>
                 {error && (
-                    <Alert color="red" radius="lg" maw="32rem" w="100%" mx="auto">
-                        <Group justify="space-between" gap="xs">
-                            <Text fw={600}>{error}</Text>
-                            {!room && (
-                                <Button variant="outline" color="red.9" disabled={busy} onClick={forget}>
-                                    ניקוי החיבור השמור
-                                </Button>
-                            )}
-                        </Group>
-                    </Alert>
+                    <Stack className="multiplayer__notice game-paper" role="alert" align="center" gap="xs">
+                        {reconnecting && <Loader color="var(--game-ink)" type="dots" />}
+                        <Text fw={600} ta="center">{error}</Text>
+                        {!room && (
+                            <Button className="multiplayer__secondary" disabled={busy} onClick={forget}>
+                                ניקוי החיבור השמור
+                            </Button>
+                        )}
+                    </Stack>
                 )}
                 {reconnecting ? null : !room ? (
                     <RoomEntry busy={busy} enter={enter} />

@@ -20,7 +20,7 @@ interface RoundHandlerDeps {
     setShowCardRound: (show: boolean) => void;
     setShowStealRound: (show: boolean) => void;
     animateTeamMovement: (teamId: string, fromPos: number, score: number) => Promise<{ finalPos: number; isVictory: boolean }>;
-    showVictoryModalHandler: (team: { name: string; color: string }) => void;
+    showVictoryModalHandler: (team: Team) => void;
     nextTeam: () => void;
 }
 

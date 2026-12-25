@@ -1,5 +1,6 @@
 import { Button, ColorSwatch, Group, Paper, Progress, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 
+import cards from '../../../assets/benias-cards.webp';
 import { TIMER_CONSTANTS } from '../../cards/CardRound.constants';
 import { STEAL_ROUND_CARD_COUNT } from '../../settings/settings.constants';
 import { BeniasBoard } from '../../BeniasBoard/BeniasBoard';
@@ -19,7 +20,7 @@ function RoundStats({ room }: { room: Snapshot }) {
 
     return (
         <Stack gap="xs">
-            <SimpleGrid cols={3} spacing="xs">
+            <SimpleGrid className="round__stats" cols={3} spacing="xs" data-urgent={isUrgent}>
                 <Text ta="center" fw={600} c="teal.9">נכונות<br /><strong>{correct}</strong></Text>
                 <Text ta="center" fw={600} c={isUrgent ? 'red.9' : 'dark'} role={isSteal ? 'status' : 'timer'}>
                     {isSteal ? 'קלף' : 'שניות'}<br />
@@ -28,7 +29,7 @@ function RoundStats({ room }: { room: Snapshot }) {
                 <Text ta="center" fw={600} c="gray.7">דילוגים<br /><strong>{skipped}</strong></Text>
             </SimpleGrid>
             <Progress
-                value={fraction * 100} color={isUrgent ? 'red.8' : 'yellow.5'}
+                className="round__progress" size="md" value={fraction * 100} color={isUrgent ? 'var(--game-red)' : 'var(--game-gold)'}
                 aria-label={isSteal ? 'קלפים שהסתיימו' : 'זמן שנותר'}
             />
         </Stack>
@@ -46,17 +47,18 @@ export function Round({ room, busy, send }: RoomProps) {
 
     return (
         <Stack className="round" data-card={showCard} w="100%" mx="auto" gap="sm">
-            <Paper radius="xl" p="sm" shadow="md">
+            <Paper className="round__banner" p="sm" data-phase={phase}>
                 <Stack gap="xs">
                     {winner !== null ? (
-                        <Title order={1} size="h2" c="red.9" ta="center" role="status">
-                            🏆 {teams[winner].name} ניצחה!
-                        </Title>
+                        <Group className="round__victory" role="status" justify="center" gap="sm">
+                            <img src={cards} width="960" height="640" alt="" />
+                            <Title order={1} ta="center">{teams[winner].name} ניצחה!</Title>
+                        </Group>
                     ) : !explainer ? (
                         <Text fw={600} ta="center" role="status">מחכים לשחקנים מחוברים משתי קבוצות לפחות</Text>
                     ) : (
                         <>
-                            <Group justify="center" gap="xs" aria-live="polite">
+                            <Group justify="center" gap="xs" className="round__turn" aria-live="polite">
                                 <ColorSwatch color={team.color} size={20} />
                                 <Title order={1} size="h3" ta="center">
                                     {team.name} · {isExplainer ? 'תורך להסביר' : <>התור של <bdi>{explainer}</bdi></>}
@@ -64,7 +66,10 @@ export function Round({ room, busy, send }: RoomProps) {
                             </Group>
                             {isSteal && <Text ta="center" fw={700} c="red.9">סיבוב גניבה · כל הקבוצות מנחשות</Text>}
                             {phase === 'last' && <Text ta="center" fw={700} c="red.9">הזמן נגמר! כולם יכולים לנחש את המילה האחרונה</Text>}
-                            {phase === 'ready' && !isExplainer && <Text ta="center">מחכים לתחילת התור</Text>}
+                            {phase === 'ready' && !isExplainer && <Text ta="center" role="status">מחכים לתחילת התור</Text>}
+                            {phase === 'playing' && !isExplainer && (
+                                <Text ta="center" fw={600}>{myTeam === activeTeam ? 'הקבוצה שלכם מנחשת!' : 'הקבוצה היריבה מנחשת'}</Text>
+                            )}
                             {phase === 'ready' && isExplainer && (
                                 <Button size="lg" radius="xl" mx="auto" mb="xs" className="multiplayer__primary"
                                     disabled={busy} onClick={() => send({ type: 'begin' })}>
@@ -84,13 +89,14 @@ export function Round({ room, busy, send }: RoomProps) {
                     <div className="round__board" data-steal={room.stealRounds}>
                         <BeniasBoard teams={teams} boardSize={boardSize} />
                     </div>
-                    <Group justify="center" gap="xs">
+                    <Group justify="center" gap="sm" className="round__standings" aria-label="מיקום הקבוצות בלוח">
                         {teams.map(({ id, name, color, position }) => (
-                            <Paper key={id} radius="xl" px="sm" py={6} bg={id === myTeam ? 'var(--multiplayer-cream)' : 'white'}>
+                            <Paper key={id} className="round__score" px="sm" py={6}
+                                data-mine={id === myTeam} data-winner={id === winner}>
                                 <Group gap={6}>
                                     <ColorSwatch color={color} size={16} />
                                     <Text size="sm" fw={600}>{name}{id === myTeam && ' (שלי)'}</Text>
-                                    <Text size="sm" dir="ltr">{position + 1}/{boardSize}</Text>
+                                    <Text className="round__position" dir="ltr">{position + 1}/{boardSize}</Text>
                                 </Group>
                             </Paper>
                         ))}

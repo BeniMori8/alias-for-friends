@@ -1,5 +1,5 @@
 import React from 'react';
-import { Stack, Text, Paper, Box } from '@mantine/core';
+import cards from '../../assets/benias-cards.webp';
 import { useVictoryConfetti } from './useVictoryConfetti';
 import './VictoryModal.css';
 
@@ -22,34 +22,19 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
     if (!opened || !winnerTeam) return null;
 
     return (
-        <Box className="victory-overlay">
-            <Box className="victory-container">
-                <Paper
-                    className="victory-card"
-                    style={{ '--team-color': winnerTeam.color } as React.CSSProperties}
-                >
-                    <Stack align="center" gap="sm">
-                        <Text className="victory-title">
-                            🎉 ניצחון! 🎉
-                        </Text>
-
-                        <div className="victory-team-section">
-                            <div className="victory-team-token" />
-                            <Text className="victory-winner-label">המנצחת</Text>
-                            <Text className="victory-team-name">
-                                {winnerTeam.name}
-                            </Text>
-                        </div>
-
-                        <button
-                            className="victory-home-button"
-                            onClick={onBackToHome}
-                        >
-                            חזרה למסך הבית
-                        </button>
-                    </Stack>
-                </Paper>
-            </Box>
-        </Box>
+        <div className="victory-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+            <div className="victory-card game-paper">
+                <img src={cards} alt="" />
+                <h1 id="win-title">יש לנו ניצחון!</h1>
+                <p>הקבוצה המנצחת</p>
+                <strong>
+                    <span className="game-token" style={{ backgroundColor: winnerTeam.color }} />
+                    <bdi>{winnerTeam.name}</bdi>
+                </strong>
+                <button autoFocus className="game-action" onClick={onBackToHome}>
+                    חזרה למסך הבית
+                </button>
+            </div>
+        </div>
     );
 };

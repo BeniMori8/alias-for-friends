@@ -1,0 +1,66 @@
+.game-card-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.55rem;
+    border: var(--game-edge);
+    border-radius: 1rem;
+    background: var(--game-paper);
+    color: var(--game-ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px var(--game-ink);
+}
+
+.game-card-timer strong {
+    font-size: 1rem;
+    padding: 0.4rem 0.45rem;
+    border-radius: 0.55rem;
+    background: var(--game-ink);
+    color: white;
+}
+
+.game-card-timer[data-urgent="true"] {
+    color: #a01529;
+    background: #ffe0d4;
+}
+
+.game-card-timer[data-paused="true"] {
+    background: var(--game-gold);
+    color: var(--game-ink);
+}
+
+.game-card-timer[data-paused="true"] .sand-clock-container {
+    transform: rotate(90deg);
+}
+
+.game-card-timer[data-paused="true"] .sand-stream {
+    animation-play-state: paused;
+}
+
+.game-card-scoring {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+.game-card-scoring .game-action {
+    padding: 0.4rem;
+    font-size: clamp(1.1rem, 5.6vw, 1.45rem);
+    gap: 0.4em;
+}
+
+.game-card-scoring .game-card-scoring__correct {
+    background: #67e1ac;
+}
+
+.game-card-scoring bdi {
+    direction: ltr;
+    font-size: 0.82em;
+}
+
+@media (min-width: 36rem) and (max-height: 32rem) {
+    .game-card-scoring {
+        grid-template-columns: 1fr;
+    }
+}

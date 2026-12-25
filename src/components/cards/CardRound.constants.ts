@@ -33,33 +33,13 @@ export const ANIMATION_DELAYS = {
     CARD_REVEAL_MS: 150,
 } as const;
 
-// Target Word Index (temporary - will be dynamic based on board position)
-export const TARGET_WORD_INDEX = 1;
-
-// Rotation Angles
-export const ROTATION_ANGLES = {
-    PAUSED: 90,
-    NORMAL: 0,
-} as const;
-
-// UI Strings
 export const UI_STRINGS = {
     SCORE_LABEL: 'נקודות',
-    ROUND_SUMMARY_TITLE: 'סיכום סיבוב',
-    FINISH_TURN_BUTTON: 'סיום תור',
-    SUCCESS_BUTTON: 'הצליח',
-    FAIL_BUTTON: 'נכשל',
-    WATERMARK_TEXT: 'Benias',
-    SUCCESS_ICON: '✔',
-    FAIL_ICON: '✖',
-    // Steal mechanic
-    TIME_UP_STEAL_PROMPT: 'הזמן נגמר — מי גנב את הקלף?',
-    STEAL_DROPDOWN_PLACEHOLDER: 'בחר קבוצה שגנבה את הקלף',
-    STOLEN_CARD_HEADER: 'קלף שנגנב',
+    ROUND_SUMMARY_TITLE: 'סיכום התור',
+    FINISH_TURN_BUTTON: 'סיום התור',
+    SUCCESS_BUTTON: 'נכון',
+    FAIL_BUTTON: 'דילוג',
+    SUCCESS_ICON: '✓',
+    FAIL_ICON: '✕',
+    STOLEN_CARD_HEADER: 'המילה האחרונה',
 } as const;
-
-// Layout Constants
-export const LAYOUT_CONSTANTS = {
-    SAND_CLOCK_HEIGHT: 80,
-} as const;
-

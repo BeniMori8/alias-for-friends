@@ -112,3 +112,23 @@ test('forfeited teams have no award button', () => {
     });
     assert.doesNotMatch(html, /ירוק/);
 });
+
+test('the live board tells the current team to guess without revealing the target', () => {
+    const teammate = render(Round, { me: 'Ron' });
+    const opponent = render(Round, { me: 'Noa' });
+    assert.match(teammate, /הקבוצה שלכם מנחשת!/);
+    assert.match(opponent, /הקבוצה היריבה מנחשת/);
+    for (const html of [teammate, opponent]) {
+        assert.match(html, /aria-label="מיקום הקבוצות בלוח"/);
+        assert.doesNotMatch(html, /סוד|מפתח|<button/);
+    }
+});
+
+test('a disconnected explainer and a missing card have meaningful waiting states', () => {
+    const waiting = render(Round, { phase: 'ready', explainer: null });
+    assert.match(waiting, /מחכים לשחקנים מחוברים/);
+    assert.doesNotMatch(waiting, /סוד|מפתח|<button/);
+    const missing = render(Round, { card: undefined });
+    assert.match(missing, /מחכים לקלף/);
+    assert.doesNotMatch(missing, /<button/);
+});

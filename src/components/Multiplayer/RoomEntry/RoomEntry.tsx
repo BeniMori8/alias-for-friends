@@ -3,11 +3,14 @@ import {
     Button, NumberInput, Paper, SegmentedControl, SimpleGrid, Stack, Switch, Text, TextInput, Title,
 } from '@mantine/core';
 
+import cards from '../../../assets/benias-cards.webp';
 import { CODE_LENGTH, NAME_LIMIT, type Entry } from '../../../multiplayer/protocol';
 import {
     DEFAULT_BOARD_SIZE, DEFAULT_ROUND_DURATION, DEFAULT_STEAL_ROUNDS_ENABLED,
     MAX_BOARD_SIZE, MAX_ROUND_DURATION, MAX_TEAMS, MIN_BOARD_SIZE, MIN_ROUND_DURATION, MIN_TEAMS,
 } from '../../settings/settings.constants';
+
+import './RoomEntry.css';
 
 interface RoomEntryProps {
     busy: boolean;
@@ -51,11 +54,14 @@ export function RoomEntry({ busy, enter }: RoomEntryProps) {
     }
 
     return (
-        <Paper component="form" onSubmit={submit} radius="xl" shadow="xl" p="lg" maw="28rem" w="100%" mx="auto">
+        <Paper component="form" className="room-entry" onSubmit={submit} noValidate>
+            <header className="room-entry__title">
+                <img src={cards} width="960" height="640" alt="" />
+                <Title order={1}>משחק עם חברים</Title>
+            </header>
             <Stack gap="md">
-                <Title order={1} size="h2" ta="center" c="red.9">משחק עם חברים</Title>
                 <SegmentedControl
-                    size="md" radius="xl" color="red.8" aria-label="כניסה למשחק" value={mode} onChange={setMode} disabled={busy}
+                    size="md" radius="lg" color="var(--game-ink)" aria-label="כניסה למשחק" value={mode} onChange={setMode} disabled={busy}
                     data={[{ value: 'create', label: 'חדר חדש' }, { value: 'join', label: 'הצטרפות' }]}
                 />
                 <TextInput
@@ -67,15 +73,15 @@ export function RoomEntry({ busy, enter }: RoomEntryProps) {
                         size="md" radius="md" label="קוד החדר" description={`הקוד שקיבלת מחברים (${CODE_LENGTH} תווים)`}
                         dir="ltr" autoCapitalize="characters" maxLength={CODE_LENGTH} autoComplete="off" spellCheck={false}
                         error={code.length === CODE_LENGTH && !validCode ? 'הקוד כולל אותיות באנגלית וספרות בלבד' : null}
-                        value={code} disabled={busy} styles={{ input: { textAlign: 'center', letterSpacing: '0.2em' } }}
+                        value={code} disabled={busy} className="room-entry__code" placeholder="ABC123"
                         onChange={e => setCode(e.currentTarget.value.replace(/\s/g, '').toUpperCase())}
                     />
                 ) : (
                     <>
                         <div>
-                            <Text fw={500} mb={4}>מספר קבוצות</Text>
+                            <Text fw={600} mb={4}>מספר קבוצות</Text>
                             <SegmentedControl
-                                fullWidth size="md" radius="md" color="dark" aria-label="מספר קבוצות"
+                                fullWidth size="md" radius="md" color="var(--game-ink)" aria-label="מספר קבוצות"
                                 data={TEAM_COUNTS} value={teamCount} onChange={setTeamCount} disabled={busy}
                             />
                         </div>
@@ -94,13 +100,14 @@ export function RoomEntry({ busy, enter }: RoomEntryProps) {
                             />
                         </SimpleGrid>
                         <Switch
-                            label="סיבובי גניבה" color="red.8" size="md" disabled={busy}
+                            label="סיבובי גניבה" color="var(--game-red)" size="md" disabled={busy}
+                            description="במשבצות הגניבה כל הקבוצות יכולות לנחש"
                             checked={stealRounds} onChange={e => setStealRounds(e.currentTarget.checked)}
                         />
                     </>
                 )}
                 <Button className="multiplayer__primary" type="submit" radius="xl" size="lg"
-                    loading={busy} disabled={!canEnter}>
+                    loading={busy} disabled={!canEnter || busy}>
                     {isJoin ? 'כניסה לחדר' : 'יצירת חדר'}
                 </Button>
             </Stack>

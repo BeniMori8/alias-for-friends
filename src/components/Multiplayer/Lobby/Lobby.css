@@ -1,0 +1,115 @@
+.lobby {
+    max-width: 49rem;
+}
+
+.multiplayer .lobby__ticket {
+    background: var(--game-paper);
+    position: relative;
+    overflow: hidden;
+}
+
+.lobby__ticket::before,
+.lobby__ticket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--game-red);
+    border: var(--game-edge);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.lobby__ticket::before {
+    right: -1.25rem;
+}
+
+.lobby__ticket::after {
+    left: -1.25rem;
+}
+
+.lobby .lobby__code {
+    padding-inline: 0.3em 0.18em;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 7vw, 3rem);
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+    line-height: 1.25;
+    color: var(--game-ink);
+    background: white;
+    border: 2px dashed var(--game-ink);
+    border-radius: 0.7rem;
+}
+
+.lobby__ticket button {
+    min-width: 8rem;
+}
+
+.lobby .lobby__rules {
+    margin-top: 0.9rem;
+    padding-top: 0.6rem;
+    border-top: 2px dashed #c8af87;
+    font-weight: 500;
+}
+
+.multiplayer .lobby__team {
+    position: relative;
+    overflow: hidden;
+    padding-top: 1.6rem;
+}
+
+.lobby__stripe {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.85rem;
+    border-bottom: 2px solid var(--game-ink);
+    background-image: repeating-linear-gradient(45deg, #ffffff55 0 6px, transparent 6px 12px);
+}
+
+.lobby .lobby__team[data-mine="true"] {
+    background: var(--game-paper);
+}
+
+.lobby .mantine-ColorSwatch-root {
+    border: 2px solid var(--game-ink);
+    transform: rotate(-10deg);
+}
+
+.lobby .lobby__count {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.lobby__player {
+    padding-block: 0.25rem;
+    border-bottom: 1px dashed #dfcda9;
+}
+
+.lobby__player .mantine-Text-root {
+    max-width: calc(100% - 1.25rem);
+}
+
+.lobby__seat {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 2px solid var(--game-ink);
+    border-radius: 50%;
+    background: #b4aebd;
+}
+
+.lobby__seat[data-online="true"] {
+    background: #43ce9c;
+}
+
+.lobby .lobby__mine {
+    padding-block: 0.625rem;
+    color: var(--game-shadow);
+}
+
+.lobby__start p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-shadow: 0 2px var(--game-shadow);
+}

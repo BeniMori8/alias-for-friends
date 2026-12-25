@@ -68,11 +68,6 @@ export const CardRound: React.FC<CardRoundProps> = ({
             : item));
     };
 
-    const handleToggleStolenCard = () => {
-        if (!lastShownCard) return;
-        setLastShownCard({ ...lastShownCard, status: lastShownCard.status === CARD_STATUS.SUCCESS ? CARD_STATUS.FAIL : CARD_STATUS.SUCCESS });
-    };
-
     const handleRoundComplete = () => {
         onRoundEnd({ activeTeamId, completedCards, lastShownCard, stolenByTeamId: stealTeamId });
         onClose?.();
@@ -91,7 +86,6 @@ export const CardRound: React.FC<CardRoundProps> = ({
                 teams={teams}
                 stealTeamId={stealTeamId}
                 onStealTeamChange={setStealTeamId}
-                onToggleStolenCard={handleToggleStolenCard}
             />
         );
     }

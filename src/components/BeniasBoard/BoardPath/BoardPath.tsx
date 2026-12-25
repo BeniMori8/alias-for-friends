@@ -15,6 +15,9 @@ export const BoardPath: React.FC<BoardPathProps> = ({ boardSize = DEFAULT_BOARD_
 
     return (
         <>
+            <svg className="board-trail" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polyline points={positions.map(point => `${point.x},${point.y}`).join(' ')} />
+            </svg>
             {cells.map((cell, index) => {
                 const pos = positions[index];
                 return (

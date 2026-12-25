@@ -63,7 +63,7 @@ export const PlayerTokens: React.FC<PlayerTokensProps> = ({
                                 backgroundColor: team.color,
                                 transform: `translate(calc(-50% + ${offsetX}%), calc(-50% + ${offsetY}%))`,
                             }}
-                            title={`${team.name} (Step ${posIndex + 1})`}
+                            title={`${team.name} (משבצת ${posIndex + 1})`}
                         />
                     );
                 });

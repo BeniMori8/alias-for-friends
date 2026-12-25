@@ -1,17 +1,12 @@
-// External libraries
-import React from 'react';
-import { Container, Stack, Text, Paper, Group } from '@mantine/core';
-
-// Components
 import { SandClock } from '../../SandClock/SandClock';
+import { RoundTable } from '../RoundTable/RoundTable';
 import { TeamTokenPicker } from '../TeamTokenPicker/TeamTokenPicker';
-
-// Types
-import type { TeamInfo } from '../CardRound.types';
+import { WordList } from '../WordList/WordList';
+import type { CardStatus, TeamInfo } from '../CardRound.types';
 import type { UseRoundTimerResult } from '../../../hooks/useRoundTimer';
+import { CARD_STATUS, UI_STRINGS } from '../CardRound.constants';
 
-// Constants
-import { CARD_STATUS, UI_STRINGS, LAYOUT_CONSTANTS } from '../CardRound.constants';
+import './GameCardView.css';
 
 export interface GameCardViewProps {
     currentCard: string[];
@@ -24,10 +19,10 @@ export interface GameCardViewProps {
     stealTeamId: string | null;
     stealLocked: boolean;
     onStealTeamSelect: (teamId: string) => void;
-    onNextCard: (status: typeof CARD_STATUS.SUCCESS | typeof CARD_STATUS.FAIL) => void;
+    onNextCard: (status: CardStatus) => void;
 }
 
-export const GameCardView: React.FC<GameCardViewProps> = ({
+export function GameCardView({
     currentCard,
     highlightedWordIndex,
     completedScore,
@@ -39,84 +34,50 @@ export const GameCardView: React.FC<GameCardViewProps> = ({
     stealLocked,
     onStealTeamSelect,
     onNextCard,
-}) => {
+}: GameCardViewProps) {
     const { remainingSeconds, isTimeUp, isPaused, isUrgent, handleTogglePause } = timer;
 
     return (
-        <div className="card-round-overlay">
-            <div className="card-round-container">
-                <Container size="md">
-                    <Stack gap="lg">
-                        <div className="card-round-header">
-                            <div className="header-content">
-                                <div className="timer-section">
-                                    <div
-                                        className={`timer-container ${isPaused ? 'paused' : ''}`}
-                                        onClick={handleTogglePause}
-                                        style={{ cursor: 'pointer' }}
-                                    >
-                                        <SandClock
-                                            totalSeconds={roundDurationSeconds}
-                                            remainingSeconds={remainingSeconds}
-                                            height={LAYOUT_CONSTANTS.SAND_CLOCK_HEIGHT}
-                                            className={isUrgent && !isPaused ? 'urgent' : ''}
-                                        />
-                                    </div>
-                                    <Text className={`timer-text ${isUrgent ? 'urgent' : ''}`}>
-                                        {remainingSeconds}
-                                    </Text>
-                                </div>
-
-                                <div className="card-round-score">
-                                    <Text className="score-label">{UI_STRINGS.SCORE_LABEL}</Text>
-                                    <Text className="score-value">{completedScore}</Text>
-                                </div>
-                            </div>
-                        </div>
-
-                        <Paper className={`card-round-main-card ${isAnimating ? 'animating' : ''}`}>
-                            <div className="card-watermark">
-                                <Text className="watermark-text">{UI_STRINGS.WATERMARK_TEXT}</Text>
-                            </div>
-
-                            <Stack gap="xs" className="words-list">
-                                {currentCard.map((word, index) => (
-                                    <div
-                                        key={index}
-                                        className={`word-row ${index === highlightedWordIndex ? 'word-row--highlighted' : ''}`}
-                                    >
-                                        <Text className="word-number">{index + 1}.</Text>
-                                        <Text className="word-text">{word}</Text>
-                                    </div>
-                                ))}
-                            </Stack>
-
-                            <div className="card-actions-container">
-                                {isTimeUp ? (
-                                    <TeamTokenPicker
-                                        teams={teams}
-                                        selectedTeamId={stealTeamId}
-                                        onSelectTeam={onStealTeamSelect}
-                                        locked={stealLocked}
-                                    />
-                                ) : (
-                                    <Group gap="sm" className="action-buttons-inside" grow>
-                                        <button onClick={() => onNextCard(CARD_STATUS.FAIL)} className="action-button-compact fail" disabled={isAnimating}>
-                                            <span className="button-icon">{UI_STRINGS.FAIL_ICON}</span>
-                                            <span className="button-label">{UI_STRINGS.FAIL_BUTTON}</span>
-                                        </button>
-
-                                        <button onClick={() => onNextCard(CARD_STATUS.SUCCESS)} className="action-button-compact success" disabled={isAnimating}>
-                                            <span className="button-icon">{UI_STRINGS.SUCCESS_ICON}</span>
-                                            <span className="button-label">{UI_STRINGS.SUCCESS_BUTTON}</span>
-                                        </button>
-                                    </Group>
-                                )}
-                            </div>
-                        </Paper>
-                    </Stack>
-                </Container>
-            </div>
-        </div>
+        <RoundTable
+            title="תור הסבר"
+            header={
+                <>
+                    {isTimeUp ? (
+                        <h2 role="status">הזמן נגמר!</h2>
+                    ) : (
+                        <button type="button" className="game-card-timer" onClick={handleTogglePause}
+                            data-urgent={isUrgent} data-paused={isPaused}>
+                            <SandClock totalSeconds={roundDurationSeconds} remainingSeconds={remainingSeconds} />
+                            <span role="timer">{remainingSeconds} שנ׳</span>
+                            <strong>{isPaused ? '▶ המשך' : 'Ⅱ עצירה'}</strong>
+                        </button>
+                    )}
+                    <div className="card-round-score">
+                        {UI_STRINGS.SCORE_LABEL} <bdi>{completedScore}</bdi>
+                    </div>
+                </>
+            }
+            actions={
+                isTimeUp ? (
+                    <TeamTokenPicker
+                        teams={teams} selectedTeamId={stealTeamId} onSelectTeam={onStealTeamSelect}
+                        locked={stealLocked}
+                    />
+                ) : (
+                    <div className="game-card-scoring">
+                        <button type="button" className="game-action game-card-scoring__correct"
+                            onClick={() => !isAnimating && onNextCard(CARD_STATUS.SUCCESS)} aria-disabled={isAnimating}>
+                            <span aria-hidden="true">✓</span> {UI_STRINGS.SUCCESS_BUTTON} <bdi>+1</bdi>
+                        </button>
+                        <button type="button" className="game-action game-action--secondary"
+                            onClick={() => !isAnimating && onNextCard(CARD_STATUS.FAIL)} aria-disabled={isAnimating}>
+                            {UI_STRINGS.FAIL_BUTTON} <bdi>−1</bdi>
+                        </button>
+                    </div>
+                )
+            }
+        >
+            <WordList words={currentCard} highlighted={highlightedWordIndex} />
+        </RoundTable>
     );
-};
+}

@@ -1,0 +1,68 @@
+.round-words {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
+    font-size: clamp(1rem, min(3dvh, 5.5vw), 1.5rem);
+    line-height: 1.15;
+}
+
+.round-words li {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: clamp(2.05rem, 5.9dvh, 3.65rem);
+    padding: 0.12em 0.45em;
+    border-bottom: 1px dashed #291b3636;
+    overflow-wrap: anywhere;
+}
+
+.round-words li:last-child,
+.round-words li:has(+ [aria-current="true"]) {
+    border-bottom-color: transparent;
+}
+
+.round-words span {
+    flex: 0 0 1.55em;
+    line-height: 1.55;
+    color: #775561;
+    text-align: center;
+    font-size: 0.85em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.round-words [aria-current="true"] {
+    position: relative;
+    background: var(--game-gold);
+    border: var(--game-edge);
+    border-radius: 0.75rem;
+    color: var(--game-ink);
+    font-size: 1.25em;
+    font-weight: 700;
+    min-height: 2.15em;
+    text-wrap: balance;
+    box-shadow: inset 0 3px #fff6;
+}
+
+.round-words [aria-current="true"] span {
+    background: var(--game-ink);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.74em;
+}
+
+.round-words [aria-current="true"]::after {
+    content: "";
+    margin-inline-start: auto;
+    flex: 0 0 0.8em;
+    height: 0.8em;
+    background: currentColor;
+    clip-path: polygon(50% 0%, 62% 34%, 100% 36%, 70% 60%, 81% 100%, 50% 77%, 19% 100%, 30% 60%, 0% 36%, 38% 34%);
+}
+
+@media (max-height: 30rem) {
+    .round-words li {
+        min-height: 1.75rem;
+    }
+}
