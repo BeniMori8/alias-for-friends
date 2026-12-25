@@ -1,4 +1,4 @@
-import { DEFAULT_BOARD_SIZE, STEAL_CELL_INTERVAL } from '../settings/settings.constants';
+import { DEFAULT_BOARD_SIZE, STEAL_CELL_INTERVAL } from '../settings/settings.constants.ts';
 
 export interface BoardCellConfig {
     id: string;

@@ -1,0 +1,67 @@
+.round {
+    max-width: 60rem;
+}
+
+.round[data-card="true"] {
+    max-width: 30rem;
+}
+
+.round strong {
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.round__board {
+    width: min(100%, max(30rem, 100dvh));
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    container-type: inline-size;
+}
+
+.round__board .benias-board-container {
+    padding: 0;
+}
+
+.round__board .benias-board-surface {
+    border-radius: 4cqw;
+    border-width: clamp(2px, 0.5cqw, 4px);
+    box-shadow: none;
+}
+
+.round__board .benias-board-logo-text {
+    font-size: 6cqw;
+}
+
+.round__board .benias-board-cell {
+    border-width: 0.3cqw;
+}
+
+.round__board .benias-board-cell-text {
+    font-size: 2cqw;
+}
+
+.round__board .benias-player-token {
+    width: 3cqw;
+    height: 3cqw;
+    border-width: 0.3cqw;
+}
+
+.round__board[data-steal="false"] .is-steal {
+    background-color: white;
+    border-color: var(--multiplayer-red);
+    box-shadow: 0 2px 5px #0003;
+}
+
+.round__board[data-steal="false"] .is-steal .benias-board-cell-text {
+    color: var(--multiplayer-red);
+}
+
+@media (min-width: 40em) and (max-height: 32em) {
+    .multiplayer .round[data-card="true"] {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        align-items: center;
+        max-width: 50rem;
+    }
+}
