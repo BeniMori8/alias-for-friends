@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { ROOM_PATH, type Command, type Entry, type Snapshot } from './protocol';
+import { roomEndpoint, type Command, type Entry, type Snapshot } from './protocol';
 
 const STORAGE_KEY = 'benias.room';
 const POLL_MS = 650;
@@ -29,7 +29,7 @@ function restore(): Session | null {
 }
 
 async function post(action: object) {
-    const response = await fetch(ROOM_PATH, {
+    const response = await fetch(roomEndpoint(window.location.origin), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(action), signal: AbortSignal.timeout(TIMEOUT_MS),
     });

@@ -61,9 +61,11 @@ Vite dev and preview also provide the API. Use a single process and replica.
 Rooms live in memory and expire after two hours of inactivity or a restart.
 The Helm chart routes the service to port 8080 and recreates the pod on upgrade.
 
-Static Firebase Hosting alone runs local play. The home screen only offers
-multiplayer when the room API responds. To use the same Firebase URL, route
-`/api/rooms` to a running single-instance backend before the SPA fallback.
+The production Firebase sites at `benias-82492.web.app` and
+`benias-82492.firebaseapp.com` call `https://benias.onrender.com/api/rooms`.
+Only those origins get cross-origin access. Other builds use same-origin
+`/api/rooms`. Render Free can take about a minute to wake up. Local play
+remains available during startup. Restarting or redeploying clears rooms.
 Use HTTPS and gateway access controls and rate limits for internet traffic.
 The existing browser password is a convenience gate. Room codes allow joining
 before start, so share them privately. Keep player tokens out of logs.
