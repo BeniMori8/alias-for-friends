@@ -11,47 +11,6 @@
     box-sizing: border-box;
 }
 
-/* Decorative circles matching Settings/Home */
-.benias-board-container::before,
-.benias-board-container::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.1;
-    animation: float 6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.benias-board-container::before {
-    width: 350px;
-    height: 350px;
-    background-color: white;
-    top: 50px;
-    right: -100px;
-    animation-delay: 0.5s;
-}
-
-.benias-board-container::after {
-    width: 250px;
-    height: 250px;
-    background-color: #ffd700;
-    bottom: 100px;
-    left: -80px;
-    animation-delay: 1.5s;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0px) scale(1);
-    }
-
-    50% {
-        transform: translateY(-30px) scale(1.05);
-    }
-}
-
 .benias-board-aspect-wrapper {
     width: 100%;
     max-width: 100%;
@@ -76,11 +35,18 @@
 .benias-board-surface {
     width: 100%;
     height: 100%;
-    background-color: #c92a2a;
-    /* red.7 */
+    background: var(--game-red);
     border-radius: 2rem;
     position: relative;
     overflow: hidden;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    border: 4px solid white;
+    border: 4px solid var(--game-paper);
+}
+.benias-board-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("../../shared/GameMenu/party.svg") center / 45% auto;
+    opacity: 0.18;
+    pointer-events: none;
 }

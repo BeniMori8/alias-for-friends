@@ -31,13 +31,14 @@ export const TeamBar: React.FC<TeamBarProps> = ({
                     return (
                         <Paper
                             key={team.id}
+                            component={canStartRound ? 'button' : 'div'}
                             className={`team-bar-card ${isActive ? 'team-bar-card--active' : ''} ${canStartRound ? 'team-bar-card--clickable' : ''}`}
                             shadow={isActive ? 'lg' : 'md'}
                             withBorder
                             style={{ '--team-color': team.color } as React.CSSProperties}
                             onClick={canStartRound ? onStartRound : undefined}
                         >
-                            <Stack gap="xs" align="center">
+                            <Stack gap={4} align="center">
                                 <Group gap="xs">
                                     <div
                                         className="team-bar-token-indicator"
@@ -51,6 +52,7 @@ export const TeamBar: React.FC<TeamBarProps> = ({
                                         className={`team-bar-text-name ${isActive ? 'team-bar-text-name--active' : ''}`}
                                     />
                                 </Group>
+                                {canStartRound && <span className="team-start">התחלת סיבוב</span>}
                                 <Text
                                     size="sm"
                                     fw={600}

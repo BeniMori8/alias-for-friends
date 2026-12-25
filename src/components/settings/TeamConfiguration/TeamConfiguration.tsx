@@ -32,11 +32,11 @@ export const TeamConfiguration: React.FC<TeamConfigurationProps> = ({
     };
 
     return (
-        <Paper className="settings-card">
+        <Paper className="settings-card game-paper">
             <Stack >
                 <Group justify="space-between" align="center">
                     <Title order={3} className="settings-section-title">
-                        🎨 קבוצות
+                        הקבוצות שלכם
                     </Title>
 
                     {totalPages > 1 && (

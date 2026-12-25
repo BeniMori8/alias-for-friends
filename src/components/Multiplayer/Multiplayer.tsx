@@ -12,7 +12,7 @@ export function Multiplayer() {
     const { room, busy, error, enter, send, forget, reconnecting } = useRoom();
 
     return (
-        <main className="multiplayer" dir="rtl" lang="he">
+        <main className="multiplayer game-table" dir="rtl" lang="he">
             <Group component="header" justify="space-between" className="multiplayer__header">
                 <Group gap="sm">
                     <span className="multiplayer__brand">Benias</span>

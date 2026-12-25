@@ -120,17 +120,18 @@ export const SettingsScreen: React.FC = () => {
     };
 
     return (
-        <div className="settings-screen-container">
+        <div className="settings-screen-container game-table">
             <Center>
                 <Container size="md" className="settings-content">
                     <Stack gap="xl">
                         {/* Header */}
                         <div className="settings-header">
+                            <button className="settings-back" onClick={() => navigate('/')}>חזרה למסך הבית</button>
                             <Title order={1} className="settings-title">
-                                ⚙️ הגדרות משחק ⚙️
+                                הגדרות משחק
                             </Title>
                             <Text className="settings-subtitle">
-                                התאם את המשחק בדיוק כפי שאתה רוצה
+                                בוחרים קבוצות, קובעים זמן ומתחילים
                             </Text>
                         </div>
                         <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
@@ -154,8 +155,8 @@ export const SettingsScreen: React.FC = () => {
                             />
                         </SimpleGrid>
                         {/* Continue Button */}
-                        <button onClick={handleContinue} className="settings-continue-button">
-                            המשך למשחק 🎮
+                        <button onClick={handleContinue} className="settings-continue-button game-action">
+                            מתחילים לשחק
                         </button>
                     </Stack>
                 </Container>

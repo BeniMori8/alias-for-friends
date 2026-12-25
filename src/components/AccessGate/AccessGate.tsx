@@ -1,12 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import {
-    Center,
-    Paper,
-    Stack,
-    Title,
-    Text,
-    PasswordInput
-} from '@mantine/core';
+import React, { useState } from 'react';
+import { PasswordInput } from '@mantine/core';
+import { GameMenu } from '../shared/GameMenu/GameMenu';
 import { isAccessAuthValid, setAccessAuth, TTL_7_DAYS_MS } from '../../utils/accessAuth';
 import { ACCESS_PASSWORD } from '../../config/access';
 import './AccessGate.css';
@@ -16,15 +10,9 @@ export interface AccessGateProps {
 }
 
 export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
-    const [isAuthed, setIsAuthed] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isAuthed, setIsAuthed] = useState(isAccessAuthValid);
     const [password, setPassword] = useState<string>('');
     const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        setIsAuthed(isAccessAuthValid());
-        setIsLoading(false);
-    }, []);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -34,54 +22,39 @@ export const AccessGate: React.FC<AccessGateProps> = ({ children }) => {
             setIsAuthed(true);
             setError(null);
         } else {
-            setError('סיסמה שגויה, נסה שוב');
+            setError('הסיסמה שגויה. נסו שוב.');
         }
     };
-
-    if (isLoading) {
-        return null;
-    }
 
     if (isAuthed) {
         return <>{children}</>;
     }
 
     return (
-        <div className="access-gate-container">
-            <Center style={{ minHeight: '100vh' }}>
-                <Paper className="access-gate-card" p="xl" radius="lg">
-                    <form onSubmit={handleSubmit}>
-                        <Stack align="center" gap="md">
-                            <Title order={2} className="access-gate-title">
-                                גישה פרטית
-                            </Title>
-
-                            <Text className="access-gate-description">
-                                כדי להיכנס למשחק צריך סיסמה.
-                                <br />
-                                אם קיבלת לינק ממני — הסיסמה אצלך 🙂
-                            </Text>
-
-                            <PasswordInput
-                                placeholder="הכנס סיסמה"
-                                value={password}
-                                onChange={(e) => setPassword(e.currentTarget.value)}
-                                error={error}
-                                className="access-gate-input"
-                                size="md"
-                                autoFocus
-                            />
-
-                            <button
-                                type="submit"
-                                className="access-gate-button"
-                            >
-                                כניסה
-                            </button>
-                        </Stack>
-                    </form>
-                </Paper>
-            </Center>
-        </div>
+        <GameMenu>
+            <form className="access-gate" onSubmit={handleSubmit} noValidate>
+                <PasswordInput
+                    label="סיסמה למשחק"
+                    placeholder="הקלידו את הסיסמה"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={event => {
+                        setPassword(event.currentTarget.value);
+                        setError(null);
+                    }}
+                    visibilityToggleButtonProps={{ 'aria-label': 'הצגה או הסתרה של הסיסמה' }}
+                    error={error}
+                    size="lg"
+                    radius="md"
+                />
+                <button type="submit" className="game-action">
+                    כניסה למשחק
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 12H4m7-7-7 7 7 7" />
+                    </svg>
+                </button>
+            </form>
+        </GameMenu>
     );
 };

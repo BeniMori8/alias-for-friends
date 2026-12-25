@@ -8,6 +8,8 @@
 }
 
 .team-bar-group {
+    width: max-content;
+    min-width: 100%;
     flex-wrap: nowrap;
     padding: 8px;
 }
@@ -31,35 +33,27 @@
 
 .team-bar-card--clickable {
     cursor: pointer;
-    animation: pulse-glow 2s ease-in-out infinite;
+    background: var(--game-gold);
+    border: var(--game-edge);
+    box-shadow: var(--game-lift);
 }
 
 .team-bar-card--clickable:hover {
-    transform: translateY(-12px) scale(1.08);
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.4),
-        0 0 30px var(--team-color, #c92a2a);
+    transform: translateY(-10px) scale(1.05);
 }
 
 .team-bar-card--clickable:active {
-    transform: translateY(-6px) scale(1.04);
+    transform: translateY(-6px);
 }
 
-@keyframes pulse-glow {
+.team-bar-card--clickable .team-bar-text-name,
+.team-bar-card--clickable .team-bar-text-status,
+.team-start {
+    color: var(--game-ink);
+}
 
-    0%,
-    100% {
-        box-shadow:
-            0 8px 20px rgba(0, 0, 0, 0.35),
-            0 0 15px var(--team-color, #c92a2a);
-    }
-
-    50% {
-        box-shadow:
-            0 8px 20px rgba(0, 0, 0, 0.35),
-            0 0 30px var(--team-color, #c92a2a),
-            0 0 40px var(--team-color, #c92a2a);
-    }
+.team-start {
+    font: 700 1.1rem/1.15 var(--game-type);
 }
 
 .team-bar-token-indicator {

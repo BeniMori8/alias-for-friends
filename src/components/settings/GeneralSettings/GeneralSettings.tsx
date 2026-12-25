@@ -34,10 +34,10 @@ export const GeneralSettings: React.FC<GeneralSettingsProps> = ({
     onStealRoundsEnabledChange,
 }) => {
     return (
-        <Paper className="settings-card">
+        <Paper className="settings-card game-paper">
             <Stack gap="md">
                 <Title order={3} className="settings-section-title">
-                    🎛️ הגדרות כלליות
+                    כללי המשחק
                 </Title>
 
                 {/* Round Duration */}

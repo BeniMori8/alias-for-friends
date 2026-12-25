@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Container, Stack, Title, Text, Center } from '@mantine/core';
+import { GameMenu } from '../shared/GameMenu/GameMenu';
 import { hasValidSessionGame } from '../../utils/sessionGame';
 import { isFirebaseOrigin, roomEndpoint } from '../../multiplayer/protocol';
 import './HomeScreen.css';
@@ -61,65 +61,42 @@ export const HomeScreen: React.FC = () => {
     };
 
     return (
-        <div className="home-screen-container">
-            <Center style={{ minHeight: '100vh' }}>
-                <Container size="lg">
-                    <Stack align="center" gap="xl">
-                        <div className="home-screen-title-wrapper">
-                            <Title order={1} className="home-screen-title">
-                                Benias
-                            </Title>
-                            <Text className="home-screen-subtitle-top">
-                                במטרה להרוס חברויות
-                            </Text>
-                        </div>
-
-                        <Stack align="center" gap="md">
-                            <button
-                                onClick={handleStartGame}
-                                className="home-screen-start-button"
-                            >
-                                התחל משחק
-                            </button>
-
-                            {remote && rooms === 'checking' && (
-                                <Text c="white" role="status">מתחברים למשחק מרובה משתתפים… זה יכול לקחת כדקה</Text>
-                            )}
-                            {remote && rooms === 'offline' && (
-                                <button className="home-screen-continue-button" onClick={() => {
-                                    setRooms('checking');
-                                    setAttempt(value => value + 1);
-                                }}>
-                                    החיבור נכשל · נסו שוב
-                                </button>
-                            )}
-                            {rooms === 'ready' && (
-                                <button
-                                    onClick={() => navigate('/multiplayer')}
-                                    className="home-screen-continue-button"
-                                >
-                                    משחק מרובה משתתפים
-                                </button>
-                            )}
-
-                            {hasSession && (
-                                <button
-                                    onClick={handleContinueGame}
-                                    className="home-screen-continue-button"
-                                >
-                                    המשך משחק נוכחי
-                                </button>
-                            )}
-                        </Stack>
-
-                        <div className="home-screen-decorations">
-                            <span className="decoration-icon">🗣️</span>
-                            <span className="decoration-icon">🤔</span>
-                            <span className="decoration-icon">🗣️</span>
-                        </div>
-                    </Stack>
-                </Container>
-            </Center>
-        </div>
+        <GameMenu>
+            <div className="home-screen">
+                <button onClick={handleStartGame} className="game-action">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M18 8.3a2 2 0 0 1 0 3.4l-13 7A2 2 0 0 1 2 17V3a2 2 0 0 1 3-1.7Z" />
+                    </svg>
+                    משחק במכשיר אחד
+                </button>
+                {remote && rooms === 'checking' && (
+                    <p role="status">מתחברים למשחק מרובה משתתפים… זה יכול לקחת כדקה</p>
+                )}
+                {remote && rooms === 'offline' && (
+                    <button className="game-action game-action--secondary" onClick={() => {
+                        setRooms('checking');
+                        setAttempt(value => value + 1);
+                    }}>
+                        החיבור נכשל · נסו שוב
+                    </button>
+                )}
+                {rooms === 'ready' && (
+                    <button onClick={() => navigate('/multiplayer')} className="game-action game-action--secondary">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+                            <path d="M2 12h20" />
+                        </svg>
+                        משחק מרובה משתתפים
+                    </button>
+                )}
+                {hasSession && (
+                    <button onClick={handleContinueGame} className="game-action game-action--secondary">
+                        המשך משחק נוכחי
+                    </button>
+                )}
+            </div>
+        </GameMenu>
     );
 };
