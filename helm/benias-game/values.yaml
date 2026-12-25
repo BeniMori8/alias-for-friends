@@ -1,7 +1,7 @@
 # Default values for benias-game
 # This is a YAML-formatted file.
 
-replicaCount: 2
+replicaCount: 1 # Multiplayer rooms live in one process.
 
 image:
   repository: your-registry/benias-game

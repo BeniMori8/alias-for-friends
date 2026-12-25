@@ -1,0 +1,65 @@
+.multiplayer {
+    --mantine-font-family: 'Fredoka', sans-serif;
+    --mantine-font-family-headings: var(--mantine-font-family);
+    --multiplayer-red: #c92a2a;
+    --multiplayer-cream: #fff9db;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 100dvh;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background:
+        radial-gradient(circle at 95% 0%, #ffffff13 13%, transparent 13.1%),
+        radial-gradient(circle at 0% 100%, #ffd70018 14%, transparent 14.1%),
+        linear-gradient(155deg, var(--multiplayer-red) 20%, #8f1717);
+    color: #212529;
+    font-family: var(--mantine-font-family);
+    overflow-wrap: anywhere;
+}
+
+.multiplayer__header {
+    width: min(100%, 70rem);
+    margin-inline: auto;
+    color: white;
+    gap: 0.5rem;
+}
+
+.multiplayer__brand {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-shadow: 0 3px #7d1212;
+}
+
+.multiplayer__content {
+    width: 100%;
+    margin-block: auto;
+    padding-block: clamp(0.75rem, 3vh, 2rem);
+}
+
+.multiplayer .multiplayer__primary:not(:disabled) {
+    color: #921b1b;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border: 3px solid white;
+    box-shadow: 0 3px 0 #e9b400, 0 6px 14px #7d121226;
+    font-weight: 700;
+}
+
+.multiplayer .multiplayer__primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.multiplayer .mantine-Button-label {
+    text-align: center;
+    white-space: normal;
+}
+
+.multiplayer .mantine-Input-input {
+    font-family: inherit;
+}
+
+@media (max-width: 23em) {
+    .multiplayer__header .multiplayer__brand:not(:only-child) {
+        display: none;
+    }
+}
