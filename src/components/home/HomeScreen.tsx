@@ -2,15 +2,22 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Stack, Title, Text, Center } from '@mantine/core';
 import { hasValidSessionGame } from '../../utils/sessionGame';
+import { ROOM_PATH } from '../../multiplayer/protocol';
 import './HomeScreen.css';
 
 export const HomeScreen: React.FC = () => {
     const navigate = useNavigate();
-    const [hasSession, setHasSession] = useState(false);
+    const [hasSession] = useState(hasValidSessionGame);
+    const [hasRooms, setHasRooms] = useState(false);
 
-    // Check for resumable session on mount
     useEffect(() => {
-        setHasSession(hasValidSessionGame());
+        // Static-only hosting serves the SPA fallback here.
+        const controller = new AbortController();
+        fetch(ROOM_PATH, { signal: controller.signal })
+            .then(response => response.json())
+            .then(data => setHasRooms(data.multiplayer === true))
+            .catch(() => setHasRooms(false));
+        return () => controller.abort();
     }, []);
 
     const handleStartGame = () => {
@@ -43,6 +50,15 @@ export const HomeScreen: React.FC = () => {
                             >
                                 התחל משחק
                             </button>
+
+                            {hasRooms && (
+                                <button
+                                    onClick={() => navigate('/multiplayer')}
+                                    className="home-screen-continue-button"
+                                >
+                                    משחק מרובה משתתפים
+                                </button>
+                            )}
 
                             {hasSession && (
                                 <button
