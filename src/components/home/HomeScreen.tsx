@@ -2,23 +2,54 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Stack, Title, Text, Center } from '@mantine/core';
 import { hasValidSessionGame } from '../../utils/sessionGame';
-import { ROOM_PATH } from '../../multiplayer/protocol';
+import { isFirebaseOrigin, roomEndpoint } from '../../multiplayer/protocol';
 import './HomeScreen.css';
+
+const WAKE_TIMEOUT_MS = 90_000;
+const RETRY_MS = 4000;
 
 export const HomeScreen: React.FC = () => {
     const navigate = useNavigate();
     const [hasSession] = useState(hasValidSessionGame);
-    const [hasRooms, setHasRooms] = useState(false);
+    const [rooms, setRooms] = useState<'checking' | 'ready' | 'offline'>('checking');
+    const [attempt, setAttempt] = useState(0);
+    const origin = typeof window === 'undefined' ? '' : window.location.origin;
+    const remote = isFirebaseOrigin(origin);
 
     useEffect(() => {
-        // Static-only hosting serves the SPA fallback here.
         const controller = new AbortController();
-        fetch(ROOM_PATH, { signal: controller.signal })
-            .then(response => response.json())
-            .then(data => setHasRooms(data.multiplayer === true))
-            .catch(() => setHasRooms(false));
-        return () => controller.abort();
-    }, []);
+        const { signal } = controller;
+        let timer: number;
+        const timeout = window.setTimeout(() => {
+            controller.abort();
+            window.clearTimeout(timer);
+            setRooms('offline');
+        }, WAKE_TIMEOUT_MS);
+        async function checkRooms() {
+            try {
+                const response = await fetch(roomEndpoint(origin), { signal });
+                if (response.ok && (await response.json()).multiplayer === true) {
+                    window.clearTimeout(timeout);
+                    if (!signal.aborted) setRooms('ready');
+                    return;
+                }
+            } catch {
+                // During a cold start Render can return a temporary page without CORS headers.
+            }
+            if (signal.aborted) return;
+            if (remote) timer = window.setTimeout(checkRooms, RETRY_MS);
+            else {
+                window.clearTimeout(timeout);
+                setRooms('offline');
+            }
+        }
+        void checkRooms();
+        return () => {
+            window.clearTimeout(timeout);
+            controller.abort();
+            window.clearTimeout(timer);
+        };
+    }, [origin, remote, attempt]);
 
     const handleStartGame = () => {
         navigate('/settings');
@@ -51,7 +82,18 @@ export const HomeScreen: React.FC = () => {
                                 התחל משחק
                             </button>
 
-                            {hasRooms && (
+                            {remote && rooms === 'checking' && (
+                                <Text c="white" role="status">מתחברים למשחק מרובה משתתפים… זה יכול לקחת כדקה</Text>
+                            )}
+                            {remote && rooms === 'offline' && (
+                                <button className="home-screen-continue-button" onClick={() => {
+                                    setRooms('checking');
+                                    setAttempt(value => value + 1);
+                                }}>
+                                    החיבור נכשל · נסו שוב
+                                </button>
+                            )}
+                            {rooms === 'ready' && (
                                 <button
                                     onClick={() => navigate('/multiplayer')}
                                     className="home-screen-continue-button"

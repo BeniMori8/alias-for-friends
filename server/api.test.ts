@@ -40,3 +40,32 @@ test('HTTP boundary rejects malformed requests and never caches player credentia
     assert.deepEqual(poll.data, { room: data.room });
     assert.equal((await post(JSON.stringify({ type: 'poll', code, token: 'fake' }))).status, 401);
 });
+
+test('Firebase production sites can reach Render, unrelated sites cannot read room responses', async () => {
+    const { roomEndpoint } = await import('../src/multiplayer/protocol.ts');
+    const production = ['https://benias-82492.web.app', 'https://benias-82492.firebaseapp.com'];
+    const render = 'https://benias.onrender.com';
+    for (const origin of [...production, render, 'https://benias-82492.web.app.example.com', 'http://localhost:5173']) {
+        const allowed = production.includes(origin);
+        assert.equal(roomEndpoint(origin), (allowed ? render : '') + '/api/rooms');
+        for (const method of ['OPTIONS', 'GET', 'POST']) {
+            const req = new IncomingMessage(new Socket());
+            req.url = '/api/rooms';
+            req.method = method;
+            req.headers.origin = origin;
+            req.headers['content-type'] = 'application/json';
+            req.push(Buffer.from('{}'));
+            req.push(null);
+            const res = new ServerResponse(req);
+            res.end = () => res;
+            await handler(req, res, () => assert.fail('unexpected fallthrough'));
+            assert.equal(res.getHeader('Access-Control-Allow-Origin'), allowed ? origin : undefined);
+            assert.equal(res.getHeader('Vary'), 'Origin');
+            if (method === 'OPTIONS' && allowed) {
+                assert.equal(res.statusCode, 204);
+                assert.equal(res.getHeader('Access-Control-Allow-Headers'), 'Content-Type');
+                assert.equal(res.getHeader('Access-Control-Allow-Methods'), 'GET, POST');
+            }
+        }
+    }
+});
